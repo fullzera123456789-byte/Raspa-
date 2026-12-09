@@ -652,7 +652,7 @@
     <section id="view-producao" class="view active">
       <div class="section-header">
         <h2 class="section-title" id="prodDayTitle">Produção na Segunda</h2>
-        <button class="btn-add" type="button" onclick="abrirModal('producao', 1)">+ Colocar medida</button>
+        <button class="btn-add" type="button" id="btnAddProducao">+ Colocar medida</button>
       </div>
 
       <div class="summary-grid">
@@ -680,7 +680,7 @@
     <section id="view-sobrando" class="view">
       <div class="section-header">
         <h2 class="section-title">Pneus Sobrando</h2>
-        <button class="btn-add" type="button" onclick="abrirModal('sobrando')">+ Adicionar</button>
+        <button class="btn-add" type="button" id="btnAddSobrando">+ Adicionar</button>
       </div>
       <div class="prod-list" id="sobrandoList"></div>
     </section>
@@ -688,7 +688,7 @@
     <section id="view-faltando" class="view">
       <div class="section-header">
         <h2 class="section-title">Pneus Faltando</h2>
-        <button class="btn-add" type="button" onclick="abrirModal('faltando')">+ Adicionar</button>
+        <button class="btn-add" type="button" id="btnAddFaltando">+ Adicionar</button>
       </div>
       <div class="prod-list" id="faltandoList"></div>
     </section>
@@ -731,33 +731,23 @@
 
       <div class="panel-card">
         <div class="panel-period">Ações da Semana e Histórico</div>
-        <button class="btn-outline" type="button" onclick="fecharSemana()">Fechar Semana (Arquivar no Mês/Ano e Limpar Dias)</button>
-        <button class="btn-outline btn-danger" type="button" onclick="zerarTudo()">Zerar Todos os Dados</button>
+        <button class="btn-outline" type="button" id="btnFecharSemana">Fechar Semana (Arquivar no Mês/Ano e Limpar Dias)</button>
+        <button class="btn-outline btn-danger" type="button" id="btnZerarTudo">Zerar Todos os Dados</button>
       </div>
     </section>
 
   </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" type="button" data-tab="producao" onclick="trocarAba('producao')">
-      Produção
-    </button>
-    <button class="nav-item" type="button" data-tab="sobrando" onclick="trocarAba('sobrando')">
-      Sobrando <span class="nav-badge green" id="badgeSobrando">0</span>
-    </button>
-    <button class="nav-item" type="button" data-tab="faltando" onclick="trocarAba('faltando')">
-      Faltando <span class="nav-badge red" id="badgeFaltando">0</span>
-    </button>
-    <button class="nav-item" type="button" data-tab="alertas" onclick="trocarAba('alertas')">
-      Alertas <span class="alert-exclamation" id="badgeAlertas" style="display: none;">!</span>
-    </button>
-    <button class="nav-item" type="button" data-tab="painel" onclick="trocarAba('painel')">
-      Painel
-    </button>
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="nav-item active" type="button" data-tab="producao">Produção</button>
+    <button class="nav-item" type="button" data-tab="sobrando">Sobrando <span class="nav-badge green" id="badgeSobrando">0</span></button>
+    <button class="nav-item" type="button" data-tab="faltando">Faltando <span class="nav-badge red" id="badgeFaltando">0</span></button>
+    <button class="nav-item" type="button" data-tab="alertas">Alertas <span class="alert-exclamation" id="badgeAlertas" style="display: none;">!</span></button>
+    <button class="nav-item" type="button" data-tab="painel">Painel</button>
   </nav>
 
-  <div class="modal-backdrop" id="modalBackdrop" onclick="fecharModalSeFora(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box" id="modalBox">
       <div class="modal-title" id="modalTitle">Medida</div>
 
       <div class="form-group" id="groupNumMaquina">
@@ -776,7 +766,7 @@
 
       <div class="form-group">
         <label for="inputMedida">Medida</label>
-        <input type="text" id="inputMedida" placeholder="Ex: P6, DR, MP1..." oninput="atualizarAvisoEstoqueModal()" />
+        <input type="text" id="inputMedida" placeholder="Ex: P6, DR, MP1..." />
         <div class="live-stock-alert" id="liveStockAlert"></div>
       </div>
 
@@ -793,5 +783,17 @@
       </div>
 
       <div class="modal-footer">
-        <button class="btn-ghost" type="button" onclick="fecharModal()">Cancelar</button>
-        <button class="btn-primary" type="button" onclick="salvarIt
+        <button class="btn-ghost" type="button" id="btnCancelarModal">Cancelar</button>
+        <button class="btn-primary" type="button" id="btnSalvarModal">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var DIAS = [
+        { id: 'seg', curto: 'Seg', nome: 'Segunda' },
+        { id: 'ter', curto: 'Ter', nome: 'Terça' },
+        { id: 'qua', curto: 'Qua', nome: 'Quarta' },
+        { id: 'qui', curto: 'Qui', nome: 'Quinta' },
+        { id: 'sex', curto: 'Sex',
