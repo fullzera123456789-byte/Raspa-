@@ -300,22 +300,12 @@
     .prod-title-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
     .prod-medida {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .prod-dot {
-      color: var(--text-muted);
-    }
-
-    .prod-qtd {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text-primary);
     }
@@ -330,30 +320,42 @@
       flex-wrap: wrap;
     }
 
-    /* Badges integrados de Sobrando / Faltando na Grade */
+    /* Pílulas numéricas compactas em Verde e Vermelho */
     .badge-sobrando {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: var(--green-soft);
-      border: 1px solid var(--green-border);
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
+      justify-content: center;
+      background: var(--green);
+      color: #052e16;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      min-width: 26px;
     }
 
     .badge-faltando {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: var(--red-soft);
-      border: 1px solid var(--red-border);
-      color: var(--red);
+      justify-content: center;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      min-width: 26px;
+    }
+
+    .badge-maquina {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--amber);
       font-size: 11px;
       font-weight: 700;
-      padding: 2px 7px;
+      padding: 1px 7px;
       border-radius: 6px;
     }
 
@@ -422,8 +424,10 @@
       color: #052e16;
       font-size: 13px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
+      min-width: 30px;
+      text-align: center;
     }
 
     .stock-pill-red {
@@ -431,8 +435,10 @@
       color: #fff;
       font-size: 13px;
       font-weight: 800;
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
+      min-width: 30px;
+      text-align: center;
     }
 
     /* Painel Estatísticas */
@@ -667,8 +673,9 @@
     .live-stock-alert {
       margin-top: 8px;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .modal-footer {
@@ -750,7 +757,7 @@
     <!-- ABA 2: SOBRANDO (VERDE) -->
     <section id="view-sobrando" class="view">
       <div class="section-header">
-        <h2 class="section-title" style="color: var(--green);">Sobrando no Estoque</h2>
+        <h2 class="section-title" style="color: var(--green);">Sobrando</h2>
         <button class="btn-primary btn-green" onclick="abrirModal('sobrando')">+ Adicionar</button>
       </div>
       <div class="item-list" id="listaSobrando"></div>
@@ -759,7 +766,7 @@
     <!-- ABA 3: FALTANDO (VERMELHO) -->
     <section id="view-faltando" class="view">
       <div class="section-header">
-        <h2 class="section-title" style="color: var(--red);">Faltando na Grade</h2>
+        <h2 class="section-title" style="color: var(--red);">Faltando</h2>
         <button class="btn-primary btn-red" onclick="abrirModal('faltando')">+ Adicionar</button>
       </div>
       <div class="item-list" id="listaFaltando"></div>
@@ -768,29 +775,29 @@
     <!-- ABA 4: PAINEL (ESTATÍSTICAS) -->
     <section id="view-painel" class="view">
       <div class="section-header">
-        <h2 class="section-title">Painel de Raspagem</h2>
+        <h2 class="section-title">Painel</h2>
       </div>
 
       <div class="panel-grid">
         <div class="panel-card">
           <div class="panel-period">Hoje (<span id="painelDiaNome">Sex</span>)</div>
           <div class="panel-big" id="painelDiaVal">0</div>
-          <div class="panel-sub" id="painelDiaMeta">de 0 programados</div>
+          <div class="panel-sub" id="painelDiaMeta">de 0 na grade</div>
         </div>
         <div class="panel-card">
           <div class="panel-period">Semana</div>
           <div class="panel-big" id="painelSemanaVal">0</div>
-          <div class="panel-sub" id="painelSemanaMeta">de 0 programados</div>
+          <div class="panel-sub" id="painelSemanaMeta">de 0 na grade</div>
         </div>
         <div class="panel-card">
           <div class="panel-period">Mês</div>
           <div class="panel-big" id="painelMesVal">0</div>
-          <div class="panel-sub">pneus raspados</div>
+          <div class="panel-sub">medidas raspadas</div>
         </div>
         <div class="panel-card">
           <div class="panel-period">Ano</div>
           <div class="panel-big" id="painelAnoVal">0</div>
-          <div class="panel-sub">pneus raspados</div>
+          <div class="panel-sub">medidas raspadas</div>
         </div>
       </div>
 
@@ -828,9 +835,9 @@
         <div class="live-stock-alert" id="liveStockAlert"></div>
       </div>
 
-      <div class="form-group">
-        <label for="inputQtd" id="labelQtd">Quantidade</label>
-        <input type="number" id="inputQtd" class="form-input" placeholder="Ex: 25" min="0" />
+      <div class="form-group" id="groupQtd">
+        <label for="inputQtd">Quantidade</label>
+        <input type="number" id="inputQtd" class="form-input" placeholder="Ex: 3" min="1" />
       </div>
 
       <div class="form-group" id="groupMaquinaParada" style="display: none;">
@@ -858,17 +865,17 @@
       { id: 'dom', curto: 'Dom', completo: 'no Domingo' }
     ];
 
-    const STORAGE_KEY = 'controle_raspa_v2';
+    const STORAGE_KEY = 'controle_raspa_v3';
 
     const dadosIniciais = {
       diaAtivo: 'sex',
       producao: {
         seg: [], ter: [], qua: [], qui: [],
         sex: [
-          { id: 1, medida: 'P1', qtd: 25, concluido: false, maquinaParada: false },
-          { id: 2, medida: 'DR', qtd: 25, concluido: false, maquinaParada: false },
-          { id: 3, medida: 'MP1', qtd: 25, concluido: false, maquinaParada: false },
-          { id: 4, medida: '65', qtd: 25, concluido: true, maquinaParada: false }
+          { id: 1, medida: 'P1', concluido: false, maquinaParada: false },
+          { id: 2, medida: 'DR', concluido: false, maquinaParada: false },
+          { id: 3, medida: 'MP1', concluido: false, maquinaParada: false },
+          { id: 4, medida: '65', concluido: true, maquinaParada: false }
         ],
         sab: [], dom: []
       },
@@ -959,9 +966,8 @@
       let maquinasParadas = 0;
 
       lista.forEach(item => {
-        const q = Number(item.qtd || 0);
-        if (item.concluido) jaRaspei += q;
-        else faltaRaspar += q;
+        if (item.concluido) jaRaspei += 1;
+        else faltaRaspar += 1;
         if (item.maquinaParada) maquinasParadas += 1;
       });
 
@@ -984,10 +990,13 @@
 
         let badgesHtml = '';
         if (qtdSobrando > 0) {
-          badgesHtml += `<span class="badge-sobrando">Sobrando: ${qtdSobrando}</span>`;
+          badgesHtml += `<span class="badge-sobrando">${qtdSobrando}</span>`;
         }
         if (qtdFaltando > 0) {
-          badgesHtml += `<span class="badge-faltando">Faltando: ${qtdFaltando}</span>`;
+          badgesHtml += `<span class="badge-faltando">${qtdFaltando}</span>`;
+        }
+        if (item.maquinaParada) {
+          badgesHtml += `<span class="badge-maquina">Máquina parada</span>`;
         }
 
         const statusTexto = item.concluido ? 'Raspado' : 'Pendente';
@@ -1004,12 +1013,10 @@
               <div class="prod-info">
                 <div class="prod-title-row">
                   <span class="prod-medida">${escapeHtml(item.medida)}</span>
-                  <span class="prod-dot">·</span>
-                  <span class="prod-qtd">${item.qtd}</span>
+                  ${badgesHtml}
                 </div>
                 <div class="prod-sub">
                   <span>${statusTexto}</span>
-                  ${badgesHtml}
                 </div>
               </div>
             </div>
@@ -1043,7 +1050,7 @@
         <div class="stock-card-green">
           <div class="stock-main">
             <span class="stock-medida">${escapeHtml(item.medida)}</span>
-            <span class="stock-pill-green">+${item.qtd} sobrando</span>
+            <span class="stock-pill-green">${item.qtd}</span>
           </div>
           <div class="card-actions">
             <button class="action-icon" onclick="editarItem('sobrando', ${item.id})" title="Editar">
@@ -1074,7 +1081,7 @@
         <div class="stock-card-red">
           <div class="stock-main">
             <span class="stock-medida">${escapeHtml(item.medida)}</span>
-            <span class="stock-pill-red">Faltam ${item.qtd}</span>
+            <span class="stock-pill-red">${item.qtd}</span>
           </div>
           <div class="card-actions">
             <button class="action-icon" onclick="editarItem('faltando', ${item.id})" title="Editar">
@@ -1099,8 +1106,8 @@
       document.getElementById('painelDiaNome').textContent = diaObj.curto;
 
       const listaDia = state.producao[state.diaAtivo] || [];
-      const diaRaspado = listaDia.filter(i => i.concluido).reduce((a, b) => a + Number(b.qtd || 0), 0);
-      const diaTotal = listaDia.reduce((a, b) => a + Number(b.qtd || 0), 0);
+      const diaRaspado = listaDia.filter(i => i.concluido).length;
+      const diaTotal = listaDia.length;
 
       let semanaRaspado = 0;
       let semanaTotal = 0;
@@ -1108,8 +1115,8 @@
 
       DIAS.forEach(d => {
         const itens = state.producao[d.id] || [];
-        const r = itens.filter(i => i.concluido).reduce((a, b) => a + Number(b.qtd || 0), 0);
-        const t = itens.reduce((a, b) => a + Number(b.qtd || 0), 0);
+        const r = itens.filter(i => i.concluido).length;
+        const t = itens.length;
         semanaRaspado += r;
         semanaTotal += t;
         totaisPorDia[d.id] = r;
@@ -1119,13 +1126,13 @@
       const anoTotal = semanaRaspado + Number(state.historicoAcumulado?.anoBase || 0);
 
       document.getElementById('painelDiaVal').textContent = diaRaspado;
-      document.getElementById('painelDiaMeta').textContent = `de ${diaTotal} programados`;
+      document.getElementById('painelDiaMeta').textContent = `de ${diaTotal} na grade`;
       document.getElementById('painelSemanaVal').textContent = semanaRaspado;
-      document.getElementById('painelSemanaMeta').textContent = `de ${semanaTotal} programados`;
+      document.getElementById('painelSemanaMeta').textContent = `de ${semanaTotal} na grade`;
       document.getElementById('painelMesVal').textContent = mesTotal;
       document.getElementById('painelAnoVal').textContent = anoTotal;
 
-      const maxVal = Math.max(10, ...Object.values(totaisPorDia));
+      const maxVal = Math.max(5, ...Object.values(totaisPorDia));
       document.getElementById('weekChart').innerHTML = DIAS.map(d => {
         const val = totaisPorDia[d.id] || 0;
         const pct = Math.round((val / maxVal) * 100);
@@ -1184,19 +1191,13 @@
       document.getElementById('liveStockAlert').innerHTML = '';
 
       const titulos = {
-        producao: 'Adicionar na Produção do Dia',
-        sobrando: 'Adicionar Pneu Sobrando (Verde)',
-        faltando: 'Adicionar Pneu Faltando (Vermelho)'
-      };
-
-      const labels = {
-        producao: 'Quantidade para raspar',
-        sobrando: 'Quantidade sobrando',
-        faltando: 'Quantidade faltando'
+        producao: 'Adicionar na Produção',
+        sobrando: 'Adicionar em Sobrando',
+        faltando: 'Adicionar em Faltando'
       };
 
       document.getElementById('modalTitle').textContent = titulos[tipo];
-      document.getElementById('labelQtd').textContent = labels[tipo];
+      document.getElementById('groupQtd').style.display = tipo === 'producao' ? 'none' : 'block';
       document.getElementById('groupMaquinaParada').style.display = tipo === 'producao' ? 'block' : 'none';
 
       const btn = document.getElementById('btnSalvarModal');
@@ -1218,9 +1219,10 @@
       editandoId = id;
       document.getElementById('modalTitle').textContent = 'Editar Medida';
       document.getElementById('inputMedida').value = item.medida;
-      document.getElementById('inputQtd').value = item.qtd;
       if (tipo === 'producao') {
         document.getElementById('inputMaquinaParada').checked = !!item.maquinaParada;
+      } else {
+        document.getElementById('inputQtd').value = item.qtd;
       }
       verificarEstoqueAoDigitar();
     }
@@ -1243,20 +1245,18 @@
       let html = '';
 
       if (sob > 0) {
-        html += `<div class="badge-sobrando">Atenção: já tem ${sob} (${normalizar(medidaDigitada)}) sobrando no estoque!</div>`;
+        html += `<span class="badge-sobrando">${sob}</span>`;
       }
       if (fal > 0) {
-        html += `<div class="badge-faltando">Atenção: está faltando ${fal} (${normalizar(medidaDigitada)}) na grade!</div>`;
+        html += `<span class="badge-faltando">${fal}</span>`;
       }
       alertBox.innerHTML = html;
     }
 
     function salvarModal() {
       const medida = document.getElementById('inputMedida').value.trim();
-      const qtd = parseInt(document.getElementById('inputQtd').value, 10);
-
-      if (!medida || isNaN(qtd) || qtd <= 0) {
-        alert('Informe a medida e uma quantidade válida.');
+      if (!medida) {
+        alert('Informe a medida.');
         return;
       }
 
@@ -1267,13 +1267,17 @@
           const item = lista.find(i => i.id === editandoId);
           if (item) {
             item.medida = medida;
-            item.qtd = qtd;
             item.maquinaParada = maquinaParada;
           }
         } else {
-          lista.push({ id: Date.now(), medida, qtd, concluido: false, maquinaParada });
+          lista.push({ id: Date.now(), medida, concluido: false, maquinaParada });
         }
       } else {
+        const qtd = parseInt(document.getElementById('inputQtd').value, 10);
+        if (isNaN(qtd) || qtd <= 0) {
+          alert('Informe uma quantidade válida.');
+          return;
+        }
         const lista = state[modalTipo];
         if (editandoId) {
           const item = lista.find(i => i.id === editandoId);
@@ -1319,3 +1323,4 @@
   </script>
 </body>
 </html>
+
