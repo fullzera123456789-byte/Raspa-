@@ -17,7 +17,7 @@
       --bg-card-elevated: #1d1b2e;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --accent-purple: #5b52f6;
-      --accent-purple-soft: rgba(91, 82, 246, 0.18);
+      --accent-purple-soft: rgba(91, 82, 246, 0.16);
       --green: #22c55e;
       --green-soft: rgba(34, 197, 94, 0.16);
       --green-border: rgba(34, 197, 94, 0.45);
@@ -43,11 +43,12 @@
       color: var(--text-primary);
       min-height: 100vh;
       padding-bottom: 84px;
+      user-select: none;
     }
 
-    /* Cabeçalho */
-    header {
-      background-color: var(--bg-header);
+    /* Header */
+    .header {
+      background: linear-gradient(180deg, #1b1830 0%, #141222 100%);
       padding: 16px 16px 14px;
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
@@ -55,20 +56,14 @@
       z-index: 20;
     }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .brand {
+    .header-top {
       display: flex;
       align-items: center;
       gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .brand-icon {
+    .app-icon {
       width: 38px;
       height: 38px;
       border-radius: 12px;
@@ -78,6 +73,7 @@
       align-items: center;
       justify-content: center;
       color: #818cf8;
+      flex-shrink: 0;
     }
 
     .brand h1 {
@@ -94,24 +90,7 @@
 
     .brand p span {
       color: var(--green);
-      font-weight: 600;
-    }
-
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.95);
+      font-weight: 500;
     }
 
     /* Seletor de Dias */
@@ -141,9 +120,9 @@
       box-shadow: 0 4px 14px rgba(91, 82, 246, 0.35);
     }
 
-    /* Conteúdo Principal */
-    main {
-      padding: 18px 16px;
+    /* Container Principal */
+    .container {
+      padding: 16px;
       max-width: 600px;
       margin: 0 auto;
     }
@@ -156,6 +135,7 @@
       display: block;
     }
 
+    /* Título da Seção e Botão Adicionar */
     .section-header {
       display: flex;
       align-items: center;
@@ -168,62 +148,50 @@
       font-weight: 700;
     }
 
-    .btn-primary {
+    .btn-add {
       background: var(--accent-purple);
       color: #fff;
       border: none;
-      border-radius: 11px;
-      padding: 9px 14px;
+      border-radius: 10px;
+      padding: 8px 14px;
       font-size: 13px;
       font-weight: 600;
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(91, 82, 246, 0.3);
+      box-shadow: 0 2px 10px rgba(91, 82, 246, 0.3);
     }
 
-    .btn-green {
-      background: var(--green);
-      color: #052e16;
-      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
-    }
-
-    .btn-primary:active {
+    .btn-add:active {
       transform: scale(0.97);
     }
 
-    /* Cards de Resumo (2x2) */
+    /* Grid de Resumo 2x2 */
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .stat-card {
+    .summary-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 14px;
     }
 
-    .stat-label {
+    .summary-label {
       font-size: 12px;
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
 
-    .stat-value {
-      font-size: 24px;
+    .summary-value {
+      font-size: 26px;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1;
     }
 
     .val-amber { color: var(--amber); }
@@ -231,8 +199,8 @@
     .val-red { color: var(--red); }
     .val-white { color: var(--text-primary); }
 
-    /* Lista de Itens */
-    .item-list {
+    /* Cards da Lista de Produção */
+    .prod-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -242,38 +210,26 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      transition: border-color 0.2s;
+      transition: all 0.2s ease;
     }
 
     .prod-card.done {
-      border-color: rgba(34, 197, 94, 0.35);
-      background: linear-gradient(90deg, rgba(34, 197, 94, 0.06) 0%, var(--bg-card) 100%);
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.14) 0%, rgba(22, 21, 34, 0.95) 100%);
+      border-color: var(--green-border);
     }
 
-    .prod-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      min-width: 0;
+    .prod-card.parada {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, rgba(22, 21, 34, 0.95) 100%);
     }
 
-    .index-num {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-      width: 14px;
-      text-align: center;
-    }
-
-    .check-box {
-      width: 26px;
-      height: 26px;
+    .check-btn {
+      width: 24px;
+      height: 24px;
       border-radius: 7px;
       border: 2px solid #475569;
       background: transparent;
@@ -283,18 +239,18 @@
       cursor: pointer;
       flex-shrink: 0;
       color: transparent;
-      transition: all 0.15s;
+      transition: all 0.15s ease;
     }
 
-    .prod-card.done .check-box {
+    .prod-card.done .check-btn {
       background: var(--green);
       border-color: var(--green);
       color: #052e16;
     }
 
     .prod-info {
-      min-width: 0;
       flex: 1;
+      min-width: 0;
     }
 
     .prod-title-row {
@@ -310,68 +266,60 @@
       color: var(--text-primary);
     }
 
+    .badge-mini {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge-mini.sobrando {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .badge-mini.faltando {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .badge-mini.parada {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .prod-qtd {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
     .prod-sub {
       font-size: 12px;
       color: var(--text-secondary);
       margin-top: 3px;
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    /* Pílulas numéricas compactas em Verde e Vermelho */
-    .badge-sobrando {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--green);
-      color: #052e16;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-      min-width: 26px;
-    }
-
-    .badge-faltando {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--red);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-      min-width: 26px;
-    }
-
-    .badge-maquina {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: var(--amber);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 6px;
+      gap: 8px;
     }
 
     .card-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 8px;
     }
 
-    .action-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: none;
-      background: rgba(255, 255, 255, 0.04);
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
       color: var(--text-secondary);
       display: flex;
       align-items: center;
@@ -379,38 +327,19 @@
       cursor: pointer;
     }
 
-    .action-icon:active {
-      background: rgba(255, 255, 255, 0.1);
+    .icon-btn:active {
+      transform: scale(0.95);
     }
 
-    /* Cards das Abas Sobrando (Verde) e Faltando (Vermelho) */
-    .stock-card-green {
-      background: linear-gradient(90deg, var(--green-soft) 0%, var(--bg-card) 100%);
-      border: 1px solid var(--green-border);
+    /* Cards de Sobrando / Faltando / Alertas */
+    .stock-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    .stock-card-red {
-      background: linear-gradient(90deg, var(--red-soft) 0%, var(--bg-card) 100%);
-      border: 1px solid var(--red-border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .stock-main {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
     }
 
     .stock-medida {
@@ -424,10 +353,8 @@
       color: #052e16;
       font-size: 13px;
       font-weight: 800;
-      padding: 3px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      min-width: 30px;
-      text-align: center;
     }
 
     .stock-pill-red {
@@ -435,21 +362,41 @@
       color: #fff;
       font-size: 13px;
       font-weight: 800;
-      padding: 3px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      min-width: 30px;
-      text-align: center;
     }
 
-    /* Painel Estatísticas */
+    .alert-number-red {
+      color: var(--red);
+      font-size: 18px;
+      font-weight: 800;
+      padding-right: 4px;
+    }
+
+    .alert-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    /* Painel */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
     .panel-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
-    .panel-card {
+    .panel-box {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
@@ -477,94 +424,47 @@
       margin-top: 4px;
     }
 
-    .chart-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .chart-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--text-primary);
-    }
-
-    .bars-row {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      align-items: end;
-      height: 130px;
-      padding-top: 10px;
-    }
-
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
-    .bar-val {
-      font-size: 11px;
-      color: var(--text-secondary);
-      font-weight: 700;
-    }
-
-    .bar-track {
-      width: 100%;
-      max-width: 28px;
-      height: 82px;
+    .btn-outline {
       background: rgba(255, 255, 255, 0.04);
-      border-radius: 8px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      width: 100%;
-      background: var(--accent-purple);
-      border-radius: 8px;
-      transition: height 0.3s ease;
-    }
-
-    .bar-fill.today {
-      background: var(--green);
-    }
-
-    .bar-day {
-      font-size: 11px;
-      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
       font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
     }
 
-    /* Estado Vazio */
+    .btn-danger {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
+    /* Empty State */
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
       background: var(--bg-card);
       border: 1px dashed var(--border-subtle);
       border-radius: 14px;
-      color: var(--text-secondary);
-      font-size: 13px;
     }
 
-    /* Navegação Inferior */
-    nav.bottom-nav {
+    /* Bottom Navigation */
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--bg-header);
+      background: #13111f;
       border-top: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px 10px;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 4px 12px;
       z-index: 30;
     }
 
@@ -574,35 +474,56 @@
       color: var(--text-secondary);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 4px;
-      border-radius: 10px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       gap: 4px;
+      padding: 6px 8px;
+      border-radius: 10px;
       cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .nav-item.active {
-      color: #a5b4fc;
-      background: var(--accent-purple-soft);
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    .nav-item.active[data-tab="sobrando"] {
-      color: var(--green);
-      background: var(--green-soft);
-    }
-
-    .nav-item.active[data-tab="faltando"] {
-      color: var(--red);
-      background: var(--red-soft);
-    }
+    .nav-item.active[data-tab="producao"] { color: #818cf8; }
+    .nav-item.active[data-tab="sobrando"] { color: var(--green); }
+    .nav-item.active[data-tab="faltando"] { color: var(--red); }
+    .nav-item.active[data-tab="alertas"] { color: var(--red); }
 
     .nav-badge {
       font-size: 10px;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
       font-weight: 800;
+    }
+
+    .nav-badge.green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .nav-badge.red {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .alert-exclamation {
+      background: var(--red);
+      color: #fff;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
     }
 
     /* Modal */
@@ -610,11 +531,12 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding: 16px;
       z-index: 50;
-      padding: 12px;
     }
 
     .modal-backdrop.open {
@@ -624,74 +546,111 @@
     .modal-box {
       background: var(--bg-card-elevated);
       border: 1px solid var(--border-subtle);
-      border-radius: 18px;
+      border-radius: 16px;
       width: 100%;
-      max-width: 480px;
-      padding: 18px;
-      animation: slideUp 0.18s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      max-width: 400px;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
     }
 
     .modal-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .form-group label {
       display: block;
       font-size: 12px;
       color: var(--text-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       font-weight: 600;
     }
 
-    .form-input {
+    .form-group input[type="text"],
+    .form-group input[type="number"] {
       width: 100%;
       background: var(--bg-app);
       border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
       border-radius: 10px;
       padding: 11px 12px;
+      color: var(--text-primary);
       font-size: 15px;
       outline: none;
     }
 
-    .form-input:focus {
+    .form-group input:focus {
       border-color: var(--accent-purple);
     }
 
-    /* Aviso automático ao digitar medida na grade de produção */
     .live-stock-alert {
-      margin-top: 8px;
+      font-size: 12px;
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .live-stock-alert.sobrando {
+      display: block;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .live-stock-alert.faltando {
+      display: block;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--amber);
     }
 
     .modal-footer {
       display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
+      gap: 10px;
+      margin-top: 18px;
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      border: none;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--accent-purple);
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -699,628 +658,147 @@
 </head>
 <body>
 
-  <header>
-    <div class="top-bar">
-      <div class="brand">
-        <div class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9"></circle>
-            <circle cx="12" cy="12" r="4"></circle>
-          </svg>
-        </div>
-        <div>
-          <h1>Controle da Raspa</h1>
-          <p>Semana de segunda a domingo · <span id="saveStatus">salvo automaticamente</span></p>
-        </div>
-      </div>
-      <button class="icon-btn" onclick="resetarDiaAtual()" title="Reiniciar marcações do dia">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-          <path d="M3 3v5h5"></path>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="app-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <circle cx="12" cy="12" r="3"></circle>
+          <line x1="12" y1="3" x2="12" y2="5"></line>
+          <line x1="12" y1="19" x2="12" y2="21"></line>
+          <line x1="3" y1="12" x2="5" y2="12"></line>
+          <line x1="19" y1="12" x2="21" y2="12"></line>
         </svg>
-      </button>
+      </div>
+      <div class="brand">
+        <h1>Controle da Raspa</h1>
+        <p>Semana de segunda a domingo <span>salvo automaticamente</span></p>
+      </div>
     </div>
 
     <div class="days-bar" id="daysBar"></div>
   </header>
 
-  <main>
+  <!-- Main -->
+  <main class="container">
+
     <!-- ABA 1: PRODUÇÃO -->
     <section id="view-producao" class="view active">
       <div class="section-header">
-        <h2 class="section-title" id="prodDayTitle">Produção na Sexta</h2>
-        <button class="btn-primary" onclick="abrirModal('producao')">+ Adicionar</button>
+        <h2 class="section-title" id="prodDayTitle">Produção na Segunda</h2>
+        <button class="btn-add" onclick="abrirModal('producao')">+ Adicionar</button>
       </div>
 
       <div class="summary-grid">
-        <div class="stat-card">
-          <div class="stat-label">Falta raspar</div>
-          <div class="stat-value val-amber" id="statFaltaRaspar">0</div>
+        <div class="summary-card">
+          <div class="summary-label">Falta raspar</div>
+          <div class="summary-value val-amber" id="statFaltaRaspar">0</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Já raspei</div>
-          <div class="stat-value val-green" id="statJaRaspei">0</div>
+        <div class="summary-card">
+          <div class="summary-label">Já raspei</div>
+          <div class="summary-value val-green" id="statJaRaspei">0</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Faltando</div>
-          <div class="stat-value val-red" id="statFaltando">0</div>
+        <div class="summary-card">
+          <div class="summary-label">Faltando</div>
+          <div class="summary-value val-red" id="statFaltando">0</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Máquinas paradas</div>
-          <div class="stat-value val-white" id="statMaquinas">0</div>
+        <div class="summary-card">
+          <div class="summary-label">Máquinas paradas</div>
+          <div class="summary-value val-white" id="statMaquinas">0</div>
         </div>
       </div>
 
-      <div class="item-list" id="listaProducao"></div>
+      <div class="prod-list" id="prodList"></div>
     </section>
 
-    <!-- ABA 2: SOBRANDO (VERDE) -->
+    <!-- ABA 2: SOBRANDO -->
     <section id="view-sobrando" class="view">
       <div class="section-header">
-        <h2 class="section-title" style="color: var(--green);">Sobrando</h2>
-        <button class="btn-primary btn-green" onclick="abrirModal('sobrando')">+ Adicionar</button>
+        <h2 class="section-title">Pneus Sobrando</h2>
+        <button class="btn-add" onclick="abrirModal('sobrando')">+ Adicionar</button>
       </div>
-      <div class="item-list" id="listaSobrando"></div>
+      <div class="prod-list" id="sobrandoList"></div>
     </section>
 
-    <!-- ABA 3: FALTANDO (VERMELHO) -->
+    <!-- ABA 3: FALTANDO -->
     <section id="view-faltando" class="view">
       <div class="section-header">
-        <h2 class="section-title" style="color: var(--red);">Faltando</h2>
-        <button class="btn-primary btn-red" onclick="abrirModal('faltando')">+ Adicionar</button>
+        <h2 class="section-title">Pneus Faltando</h2>
+        <button class="btn-add" onclick="abrirModal('faltando')">+ Adicionar</button>
       </div>
-      <div class="item-list" id="listaFaltando"></div>
+      <div class="prod-list" id="faltandoList"></div>
     </section>
 
-    <!-- ABA 4: PAINEL (ESTATÍSTICAS) -->
+    <!-- ABA 4: ALERTAS -->
+    <section id="view-alertas" class="view">
+      <div class="section-header">
+        <h2 class="section-title">Alertas</h2>
+      </div>
+      <p class="alert-desc" id="alertDesc"></p>
+      <div class="prod-list" id="alertasList"></div>
+    </section>
+
+    <!-- ABA 5: PAINEL -->
     <section id="view-painel" class="view">
       <div class="section-header">
-        <h2 class="section-title">Painel</h2>
+        <h2 class="section-title">Painel de Produção</h2>
       </div>
 
       <div class="panel-grid">
-        <div class="panel-card">
-          <div class="panel-period">Hoje (<span id="painelDiaNome">Sex</span>)</div>
-          <div class="panel-big" id="painelDiaVal">0</div>
-          <div class="panel-sub" id="painelDiaMeta">de 0 na grade</div>
+        <div class="panel-box">
+          <div class="panel-period">Hoje</div>
+          <div class="panel-big" id="painelHoje">0</div>
+          <div class="panel-sub" id="painelHojeSub">de 0 pneus</div>
         </div>
-        <div class="panel-card">
+        <div class="panel-box">
           <div class="panel-period">Semana</div>
-          <div class="panel-big" id="painelSemanaVal">0</div>
-          <div class="panel-sub" id="painelSemanaMeta">de 0 na grade</div>
+          <div class="panel-big" id="painelSemana">0</div>
+          <div class="panel-sub" id="painelSemanaSub">de 0 pneus</div>
         </div>
-        <div class="panel-card">
+        <div class="panel-box">
           <div class="panel-period">Mês</div>
-          <div class="panel-big" id="painelMesVal">0</div>
-          <div class="panel-sub">medidas raspadas</div>
+          <div class="panel-big" id="painelMes">0</div>
+          <div class="panel-sub">pneus raspados</div>
         </div>
-        <div class="panel-card">
+        <div class="panel-box">
           <div class="panel-period">Ano</div>
-          <div class="panel-big" id="painelAnoVal">0</div>
-          <div class="panel-sub">medidas raspadas</div>
+          <div class="panel-big" id="painelAno">0</div>
+          <div class="panel-sub">pneus raspados</div>
         </div>
       </div>
 
-      <div class="chart-box">
-        <div class="chart-title">Raspagem por dia da semana</div>
-        <div class="bars-row" id="weekChart"></div>
+      <div class="panel-card">
+        <div class="panel-period">Ações da Semana e Histórico</div>
+        <button class="btn-outline" onclick="fecharSemana()">Fechar Semana (Arquivar no Mês/Ano e Limpar Dias)</button>
+        <button class="btn-outline btn-danger" onclick="zerarTudo()">Zerar Todos os Dados</button>
       </div>
     </section>
+
   </main>
 
-  <!-- NAVEGAÇÃO INFERIOR -->
+  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="nav-item active" data-tab="producao" onclick="trocarAba('producao')">
-      <span>Produção</span>
+      Produção
     </button>
     <button class="nav-item" data-tab="sobrando" onclick="trocarAba('sobrando')">
-      <span>Sobrando <span class="nav-badge" id="badgeNavSobrando" style="background: var(--green-soft); color: var(--green);">0</span></span>
+      Sobrando <span class="nav-badge green" id="badgeSobrando">0</span>
     </button>
     <button class="nav-item" data-tab="faltando" onclick="trocarAba('faltando')">
-      <span>Faltando <span class="nav-badge" id="badgeNavFaltando" style="background: var(--red-soft); color: var(--red);">0</span></span>
+      Faltando <span class="nav-badge red" id="badgeFaltando">0</span>
+    </button>
+    <button class="nav-item" data-tab="alertas" onclick="trocarAba('alertas')">
+      Alertas <span class="alert-exclamation" id="badgeAlertas" style="display: none;">!</span>
     </button>
     <button class="nav-item" data-tab="painel" onclick="trocarAba('painel')">
-      <span>Painel</span>
+      Painel
     </button>
   </nav>
 
-  <!-- MODAL DE ADICIONAR / EDITAR -->
+  <!-- Modal -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="fecharModalSeFora(event)">
     <div class="modal-box">
-      <div class="modal-title" id="modalTitle">Adicionar Medida</div>
-
+      <div class="modal-title" id="modalTitle">Adicionar Item</div>
       <div class="form-group">
-        <label for="inputMedida">Medida</label>
-        <input type="text" id="inputMedida" class="form-input" placeholder="Ex: MP1, P1, DR, 295/80..." oninput="verificarEstoqueAoDigitar()" />
-        <div class="live-stock-alert" id="liveStockAlert"></div>
-      </div>
-
-      <div class="form-group" id="groupQtd">
-        <label for="inputQtd">Quantidade</label>
-        <input type="number" id="inputQtd" class="form-input" placeholder="Ex: 3" min="1" />
-      </div>
-
-      <div class="form-group" id="groupMaquinaParada" style="display: none;">
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <input type="checkbox" id="inputMaquinaParada" style="width: 18px; height: 18px;" />
-          <span>Máquina parada nesta medida</span>
-        </label>
-      </div>
-
-      <div class="modal-footer">
-        <button class="btn-ghost" onclick="fecharModal()">Cancelar</button>
-        <button class="btn-primary" id="btnSalvarModal" onclick="salvarModal()">Salvar</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const DIAS = [
-      { id: 'seg', curto: 'Seg', completo: 'na Segunda' },
-      { id: 'ter', curto: 'Ter', completo: 'na Terça' },
-      { id: 'qua', curto: 'Qua', completo: 'na Quarta' },
-      { id: 'qui', curto: 'Qui', completo: 'na Quinta' },
-      { id: 'sex', curto: 'Sex', completo: 'na Sexta' },
-      { id: 'sab', curto: 'Sáb', completo: 'no Sábado' },
-      { id: 'dom', curto: 'Dom', completo: 'no Domingo' }
-    ];
-
-    const STORAGE_KEY = 'controle_raspa_v3';
-
-    const dadosIniciais = {
-      diaAtivo: 'sex',
-      producao: {
-        seg: [], ter: [], qua: [], qui: [],
-        sex: [
-          { id: 1, medida: 'P1', concluido: false, maquinaParada: false },
-          { id: 2, medida: 'DR', concluido: false, maquinaParada: false },
-          { id: 3, medida: 'MP1', concluido: false, maquinaParada: false },
-          { id: 4, medida: '65', concluido: true, maquinaParada: false }
-        ],
-        sab: [], dom: []
-      },
-      sobrando: [
-        { id: 101, medida: 'MP1', qtd: 3 }
-      ],
-      faltando: [
-        { id: 201, medida: 'MP1', qtd: 1 }
-      ],
-      historicoAcumulado: {
-        mesBase: 0,
-        anoBase: 0
-      }
-    };
-
-    let state = carregarDados();
-    let abaAtiva = 'producao';
-    let modalTipo = 'producao';
-    let editandoId = null;
-
-    function carregarDados() {
-      try {
-        const salvo = localStorage.getItem(STORAGE_KEY);
-        if (salvo) return JSON.parse(salvo);
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(dadosIniciais));
-    }
-
-    function salvarDados() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      const el = document.getElementById('saveStatus');
-      el.textContent = 'salvo agora';
-      setTimeout(() => { el.textContent = 'salvo automaticamente'; }, 1200);
-    }
-
-    function normalizar(str) {
-      return (str || '').trim().toUpperCase();
-    }
-
-    function buscarSobrando(medida) {
-      const alvo = normalizar(medida);
-      return state.sobrando
-        .filter(item => normalizar(item.medida) === alvo)
-        .reduce((acc, item) => acc + Number(item.qtd || 0), 0);
-    }
-
-    function buscarFaltando(medida) {
-      const alvo = normalizar(medida);
-      return state.faltando
-        .filter(item => normalizar(item.medida) === alvo)
-        .reduce((acc, item) => acc + Number(item.qtd || 0), 0);
-    }
-
-    function renderDias() {
-      const bar = document.getElementById('daysBar');
-      bar.innerHTML = DIAS.map(d => `
-        <button class="day-pill ${state.diaAtivo === d.id ? 'active' : ''}" onclick="selecionarDia('${d.id}')">
-          ${d.curto}
-        </button>
-      `).join('');
-    }
-
-    function selecionarDia(diaId) {
-      state.diaAtivo = diaId;
-      salvarDados();
-      renderTudo();
-    }
-
-    function trocarAba(tab) {
-      abaAtiva = tab;
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      document.getElementById('view-' + tab).classList.add('active');
-
-      document.querySelectorAll('.nav-item').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
-
-      renderTudo();
-    }
-
-    function renderProducao() {
-      const diaObj = DIAS.find(d => d.id === state.diaAtivo) || DIAS[4];
-      document.getElementById('prodDayTitle').textContent = `Produção ${diaObj.completo}`;
-
-      const lista = state.producao[state.diaAtivo] || [];
-      let faltaRaspar = 0;
-      let jaRaspei = 0;
-      let maquinasParadas = 0;
-
-      lista.forEach(item => {
-        if (item.concluido) jaRaspei += 1;
-        else faltaRaspar += 1;
-        if (item.maquinaParada) maquinasParadas += 1;
-      });
-
-      const totalFaltandoGeral = state.faltando.reduce((acc, i) => acc + Number(i.qtd || 0), 0);
-
-      document.getElementById('statFaltaRaspar').textContent = faltaRaspar;
-      document.getElementById('statJaRaspei').textContent = jaRaspei;
-      document.getElementById('statFaltando').textContent = totalFaltandoGeral;
-      document.getElementById('statMaquinas').textContent = maquinasParadas;
-
-      const container = document.getElementById('listaProducao');
-      if (lista.length === 0) {
-        container.innerHTML = `<div class="empty-state">Nenhuma medida programada ${diaObj.completo}.<br>Toque em <strong>+ Adicionar</strong> para montar a grade.</div>`;
-        return;
-      }
-
-      container.innerHTML = lista.map((item, idx) => {
-        const qtdSobrando = buscarSobrando(item.medida);
-        const qtdFaltando = buscarFaltando(item.medida);
-
-        let badgesHtml = '';
-        if (qtdSobrando > 0) {
-          badgesHtml += `<span class="badge-sobrando">${qtdSobrando}</span>`;
-        }
-        if (qtdFaltando > 0) {
-          badgesHtml += `<span class="badge-faltando">${qtdFaltando}</span>`;
-        }
-        if (item.maquinaParada) {
-          badgesHtml += `<span class="badge-maquina">Máquina parada</span>`;
-        }
-
-        const statusTexto = item.concluido ? 'Raspado' : 'Pendente';
-
-        return `
-          <div class="prod-card ${item.concluido ? 'done' : ''}">
-            <div class="prod-left">
-              <span class="index-num">${idx + 1}</span>
-              <button class="check-box" onclick="alternarConcluido(${item.id})" aria-label="Marcar como raspado">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                  <polyline points="20 6 9 17 4 12"></polyline>
-                </svg>
-              </button>
-              <div class="prod-info">
-                <div class="prod-title-row">
-                  <span class="prod-medida">${escapeHtml(item.medida)}</span>
-                  ${badgesHtml}
-                </div>
-                <div class="prod-sub">
-                  <span>${statusTexto}</span>
-                </div>
-              </div>
-            </div>
-            <div class="card-actions">
-              <button class="action-icon" onclick="editarItem('producao', ${item.id})" title="Editar">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 20h9"></path>
-                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-                </svg>
-              </button>
-              <button class="action-icon" onclick="excluirItem('producao', ${item.id})" title="Excluir">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderSobrando() {
-      const container = document.getElementById('listaSobrando');
-      if (state.sobrando.length === 0) {
-        container.innerHTML = `<div class="empty-state">Nenhum pneu sobrando registrado.<br>Toque em <strong>+ Adicionar</strong> para informar a medida e a quantidade.</div>`;
-        return;
-      }
-
-      container.innerHTML = state.sobrando.map(item => `
-        <div class="stock-card-green">
-          <div class="stock-main">
-            <span class="stock-medida">${escapeHtml(item.medida)}</span>
-            <span class="stock-pill-green">${item.qtd}</span>
-          </div>
-          <div class="card-actions">
-            <button class="action-icon" onclick="editarItem('sobrando', ${item.id})" title="Editar">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-              </svg>
-            </button>
-            <button class="action-icon" onclick="excluirItem('sobrando', ${item.id})" title="Excluir">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderFaltando() {
-      const container = document.getElementById('listaFaltando');
-      if (state.faltando.length === 0) {
-        container.innerHTML = `<div class="empty-state">Nenhuma medida faltando no momento.<br>Toque em <strong>+ Adicionar</strong> para registrar falta na grade.</div>`;
-        return;
-      }
-
-      container.innerHTML = state.faltando.map(item => `
-        <div class="stock-card-red">
-          <div class="stock-main">
-            <span class="stock-medida">${escapeHtml(item.medida)}</span>
-            <span class="stock-pill-red">${item.qtd}</span>
-          </div>
-          <div class="card-actions">
-            <button class="action-icon" onclick="editarItem('faltando', ${item.id})" title="Editar">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 20h9"></path>
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-              </svg>
-            </button>
-            <button class="action-icon" onclick="excluirItem('faltando', ${item.id})" title="Excluir">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="18" y1="6" x2="6" y2="18"></line>
-                <line x1="6" y1="6" x2="18" y2="18"></line>
-              </svg>
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderPainel() {
-      const diaObj = DIAS.find(d => d.id === state.diaAtivo) || DIAS[4];
-      document.getElementById('painelDiaNome').textContent = diaObj.curto;
-
-      const listaDia = state.producao[state.diaAtivo] || [];
-      const diaRaspado = listaDia.filter(i => i.concluido).length;
-      const diaTotal = listaDia.length;
-
-      let semanaRaspado = 0;
-      let semanaTotal = 0;
-      const totaisPorDia = {};
-
-      DIAS.forEach(d => {
-        const itens = state.producao[d.id] || [];
-        const r = itens.filter(i => i.concluido).length;
-        const t = itens.length;
-        semanaRaspado += r;
-        semanaTotal += t;
-        totaisPorDia[d.id] = r;
-      });
-
-      const mesTotal = semanaRaspado + Number(state.historicoAcumulado?.mesBase || 0);
-      const anoTotal = semanaRaspado + Number(state.historicoAcumulado?.anoBase || 0);
-
-      document.getElementById('painelDiaVal').textContent = diaRaspado;
-      document.getElementById('painelDiaMeta').textContent = `de ${diaTotal} na grade`;
-      document.getElementById('painelSemanaVal').textContent = semanaRaspado;
-      document.getElementById('painelSemanaMeta').textContent = `de ${semanaTotal} na grade`;
-      document.getElementById('painelMesVal').textContent = mesTotal;
-      document.getElementById('painelAnoVal').textContent = anoTotal;
-
-      const maxVal = Math.max(5, ...Object.values(totaisPorDia));
-      document.getElementById('weekChart').innerHTML = DIAS.map(d => {
-        const val = totaisPorDia[d.id] || 0;
-        const pct = Math.round((val / maxVal) * 100);
-        return `
-          <div class="bar-col">
-            <span class="bar-val">${val}</span>
-            <div class="bar-track">
-              <div class="bar-fill ${d.id === state.diaAtivo ? 'today' : ''}" style="height: ${pct}%"></div>
-            </div>
-            <span class="bar-day">${d.curto}</span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderBadgesNav() {
-      const totalSob = state.sobrando.reduce((a, b) => a + Number(b.qtd || 0), 0);
-      const totalFal = state.faltando.reduce((a, b) => a + Number(b.qtd || 0), 0);
-      document.getElementById('badgeNavSobrando').textContent = totalSob;
-      document.getElementById('badgeNavFaltando').textContent = totalFal;
-    }
-
-    function renderTudo() {
-      renderDias();
-      renderProducao();
-      renderSobrando();
-      renderFaltando();
-      renderPainel();
-      renderBadgesNav();
-    }
-
-    function alternarConcluido(id) {
-      const lista = state.producao[state.diaAtivo] || [];
-      const item = lista.find(i => i.id === id);
-      if (item) {
-        item.concluido = !item.concluido;
-        salvarDados();
-        renderTudo();
-      }
-    }
-
-    function resetarDiaAtual() {
-      const lista = state.producao[state.diaAtivo] || [];
-      lista.forEach(i => i.concluido = false);
-      salvarDados();
-      renderTudo();
-    }
-
-    function abrirModal(tipo) {
-      modalTipo = tipo;
-      editandoId = null;
-
-      document.getElementById('inputMedida').value = '';
-      document.getElementById('inputQtd').value = '';
-      document.getElementById('inputMaquinaParada').checked = false;
-      document.getElementById('liveStockAlert').innerHTML = '';
-
-      const titulos = {
-        producao: 'Adicionar na Produção',
-        sobrando: 'Adicionar em Sobrando',
-        faltando: 'Adicionar em Faltando'
-      };
-
-      document.getElementById('modalTitle').textContent = titulos[tipo];
-      document.getElementById('groupQtd').style.display = tipo === 'producao' ? 'none' : 'block';
-      document.getElementById('groupMaquinaParada').style.display = tipo === 'producao' ? 'block' : 'none';
-
-      const btn = document.getElementById('btnSalvarModal');
-      btn.className = 'btn-primary' + (tipo === 'sobrando' ? ' btn-green' : tipo === 'faltando' ? ' btn-red' : '');
-
-      document.getElementById('modalBackdrop').classList.add('open');
-      setTimeout(() => document.getElementById('inputMedida').focus(), 80);
-    }
-
-    function editarItem(tipo, id) {
-      modalTipo = tipo;
-      editandoId = id;
-
-      const lista = tipo === 'producao' ? state.producao[state.diaAtivo] : state[tipo];
-      const item = lista.find(i => i.id === id);
-      if (!item) return;
-
-      abrirModal(tipo);
-      editandoId = id;
-      document.getElementById('modalTitle').textContent = 'Editar Medida';
-      document.getElementById('inputMedida').value = item.medida;
-      if (tipo === 'producao') {
-        document.getElementById('inputMaquinaParada').checked = !!item.maquinaParada;
-      } else {
-        document.getElementById('inputQtd').value = item.qtd;
-      }
-      verificarEstoqueAoDigitar();
-    }
-
-    function verificarEstoqueAoDigitar() {
-      const alertBox = document.getElementById('liveStockAlert');
-      if (modalTipo !== 'producao') {
-        alertBox.innerHTML = '';
-        return;
-      }
-
-      const medidaDigitada = document.getElementById('inputMedida').value;
-      if (!medidaDigitada.trim()) {
-        alertBox.innerHTML = '';
-        return;
-      }
-
-      const sob = buscarSobrando(medidaDigitada);
-      const fal = buscarFaltando(medidaDigitada);
-      let html = '';
-
-      if (sob > 0) {
-        html += `<span class="badge-sobrando">${sob}</span>`;
-      }
-      if (fal > 0) {
-        html += `<span class="badge-faltando">${fal}</span>`;
-      }
-      alertBox.innerHTML = html;
-    }
-
-    function salvarModal() {
-      const medida = document.getElementById('inputMedida').value.trim();
-      if (!medida) {
-        alert('Informe a medida.');
-        return;
-      }
-
-      if (modalTipo === 'producao') {
-        const maquinaParada = document.getElementById('inputMaquinaParada').checked;
-        const lista = state.producao[state.diaAtivo];
-        if (editandoId) {
-          const item = lista.find(i => i.id === editandoId);
-          if (item) {
-            item.medida = medida;
-            item.maquinaParada = maquinaParada;
-          }
-        } else {
-          lista.push({ id: Date.now(), medida, concluido: false, maquinaParada });
-        }
-      } else {
-        const qtd = parseInt(document.getElementById('inputQtd').value, 10);
-        if (isNaN(qtd) || qtd <= 0) {
-          alert('Informe uma quantidade válida.');
-          return;
-        }
-        const lista = state[modalTipo];
-        if (editandoId) {
-          const item = lista.find(i => i.id === editandoId);
-          if (item) {
-            item.medida = medida;
-            item.qtd = qtd;
-          }
-        } else {
-          lista.push({ id: Date.now(), medida, qtd });
-        }
-      }
-
-      salvarDados();
-      fecharModal();
-      renderTudo();
-    }
-
-    function excluirItem(tipo, id) {
-      if (tipo === 'producao') {
-        state.producao[state.diaAtivo] = state.producao[state.diaAtivo].filter(i => i.id !== id);
-      } else {
-        state[tipo] = state[tipo].filter(i => i.id !== id);
-      }
-      salvarDados();
-      renderTudo();
-    }
-
-    function fecharModal() {
-      document.getElementById('modalBackdrop').classList.remove('open');
-    }
-
-    function fecharModalSeFora(e) {
-      if (e.target.id === 'modalBackdrop') fecharModal();
-    }
-
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text;
-      return div.innerHTML;
-    }
-
-    renderTudo();
-  </script>
-</body>
-</html>
-
+        <label for="inputMedida">Medid
