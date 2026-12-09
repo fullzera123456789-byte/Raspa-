@@ -67,6 +67,8 @@
       justify-content: center;
       color: #818cf8;
       flex-shrink: 0;
+      font-weight: 800;
+      font-size: 14px;
     }
 
     .brand h1 {
@@ -188,25 +190,46 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
     .prod-card.done {
-      background: linear-gradient(90deg, rgba(34, 197, 94, 0.14) 0%, rgba(22, 21, 34, 0.95) 100%);
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.16) 0%, rgba(22, 21, 34, 0.95) 100%);
       border-color: var(--green-border);
     }
 
     .prod-card.parada {
-      border-color: rgba(245, 158, 11, 0.4);
+      border-color: rgba(245, 158, 11, 0.45);
       background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, rgba(22, 21, 34, 0.95) 100%);
     }
 
+    .machine-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .prod-card.done .machine-num {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+
     .check-btn {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 7px;
       border: 2px solid #475569;
       background: transparent;
@@ -216,8 +239,8 @@
       cursor: pointer;
       flex-shrink: 0;
       color: transparent;
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 900;
     }
 
     .prod-card.done .check-btn {
@@ -242,6 +265,12 @@
       font-size: 16px;
       font-weight: 700;
       color: var(--text-primary);
+    }
+
+    .prod-medida.vazio {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 14px;
     }
 
     .badge-mini {
@@ -271,22 +300,10 @@
       border: 1px solid rgba(245, 158, 11, 0.45);
     }
 
-    .prod-qtd {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .prod-sub {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
     .card-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .icon-btn {
@@ -536,7 +553,8 @@
     }
 
     .form-group input[type="text"],
-    .form-group input[type="number"] {
+    .form-group input[type="number"],
+    .form-group select {
       width: 100%;
       background: var(--bg-app);
       border: 1px solid var(--border-subtle);
@@ -634,7 +652,7 @@
     <section id="view-producao" class="view active">
       <div class="section-header">
         <h2 class="section-title" id="prodDayTitle">Produção na Segunda</h2>
-        <button class="btn-add" type="button" onclick="abrirModal('producao')">+ Adicionar</button>
+        <button class="btn-add" type="button" onclick="abrirModal('producao', 1)">+ Colocar medida</button>
       </div>
 
       <div class="summary-grid">
@@ -692,22 +710,22 @@
         <div class="panel-box">
           <div class="panel-period">Hoje</div>
           <div class="panel-big" id="painelHoje">0</div>
-          <div class="panel-sub" id="painelHojeSub">de 0 pneus</div>
+          <div class="panel-sub" id="painelHojeSub">de 8 máquinas</div>
         </div>
         <div class="panel-box">
           <div class="panel-period">Semana</div>
           <div class="panel-big" id="painelSemana">0</div>
-          <div class="panel-sub" id="painelSemanaSub">de 0 pneus</div>
+          <div class="panel-sub" id="painelSemanaSub">de 56 máquinas</div>
         </div>
         <div class="panel-box">
           <div class="panel-period">Mês</div>
           <div class="panel-big" id="painelMes">0</div>
-          <div class="panel-sub">pneus raspados</div>
+          <div class="panel-sub">máquinas raspadas</div>
         </div>
         <div class="panel-box">
           <div class="panel-period">Ano</div>
           <div class="panel-big" id="painelAno">0</div>
-          <div class="panel-sub">pneus raspados</div>
+          <div class="panel-sub">máquinas raspadas</div>
         </div>
       </div>
 
@@ -740,497 +758,40 @@
 
   <div class="modal-backdrop" id="modalBackdrop" onclick="fecharModalSeFora(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="modal-title" id="modalTitle">Adicionar Item</div>
+      <div class="modal-title" id="modalTitle">Medida</div>
+
+      <div class="form-group" id="groupNumMaquina">
+        <label for="selectNumMaquina">Número</label>
+        <select id="selectNumMaquina">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+        </select>
+      </div>
+
       <div class="form-group">
-        <label for="inputMedida">Medida / Código</label>
-        <input type="text" id="inputMedida" placeholder="Ex: P1, DR, MP1, 295/80..." oninput="atualizarAvisoEstoqueModal()" />
+        <label for="inputMedida">Medida</label>
+        <input type="text" id="inputMedida" placeholder="Ex: P6, DR, MP1..." oninput="atualizarAvisoEstoqueModal()" />
         <div class="live-stock-alert" id="liveStockAlert"></div>
       </div>
-      <div class="form-group">
+
+      <div class="form-group" id="groupQtd">
         <label for="inputQtd">Quantidade</label>
-        <input type="number" id="inputQtd" min="1" placeholder="Ex: 4" />
+        <input type="number" id="inputQtd" min="1" placeholder="Ex: 2" />
       </div>
+
       <div class="form-group" id="groupMaquinaParada">
         <label class="checkbox-row">
           <input type="checkbox" id="inputMaquinaParada" />
-          <span>Máquina parada nesta medida</span>
+          <span>Máquina parada</span>
         </label>
       </div>
+
       <div class="modal-footer">
         <button class="btn-ghost" type="button" onclick="fecharModal()">Cancelar</button>
-        <button class="btn-primary" type="button" onclick="salvarItem()">Salvar</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    var DIAS = [
-      { id: 'seg', curto: 'Seg', nome: 'Segunda' },
-      { id: 'ter', curto: 'Ter', nome: 'Terça' },
-      { id: 'qua', curto: 'Qua', nome: 'Quarta' },
-      { id: 'qui', curto: 'Qui', nome: 'Quinta' },
-      { id: 'sex', curto: 'Sex', nome: 'Sexta' },
-      { id: 'sab', curto: 'Sáb', nome: 'Sábado' },
-      { id: 'dom', curto: 'Dom', nome: 'Domingo' }
-    ];
-
-    var STORAGE_KEY = 'controle_raspa_dados_v2';
-
-    var dadosIniciais = {
-      diaAtivo: 'seg',
-      producao: { seg: [], ter: [], qua: [], qui: [], sex: [], sab: [], dom: [] },
-      sobrando: [],
-      faltando: [],
-      historicoAcumulado: { mesBase: 0, anoBase: 0 }
-    };
-
-    var state = carregarDados();
-    var modalTipo = 'producao';
-    var editandoId = null;
-
-    function carregarDados() {
-      try {
-        var salvo = localStorage.getItem(STORAGE_KEY);
-        if (salvo) {
-          var parsed = JSON.parse(salvo);
-          var prodLimpa = {};
-          for (var i = 0; i < DIAS.length; i++) {
-            var d = DIAS[i].id;
-            prodLimpa[d] = (parsed.producao && Array.isArray(parsed.producao[d])) ? parsed.producao[d] : [];
-          }
-          var diaValido = false;
-          for (var j = 0; j < DIAS.length; j++) {
-            if (DIAS[j].id === parsed.diaAtivo) diaValido = true;
-          }
-          return {
-            diaAtivo: diaValido ? parsed.diaAtivo : 'seg',
-            producao: prodLimpa,
-            sobrando: Array.isArray(parsed.sobrando) ? parsed.sobrando : [],
-            faltando: Array.isArray(parsed.faltando) ? parsed.faltando : [],
-            historicoAcumulado: {
-              mesBase: Number(parsed.historicoAcumulado && parsed.historicoAcumulado.mesBase) || 0,
-              anoBase: Number(parsed.historicoAcumulado && parsed.historicoAcumulado.anoBase) || 0
-            }
-          };
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(dadosIniciais));
-    }
-
-    function salvarDados() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
-
-    function normalizarMedida(str) {
-      return String(str || '').trim().toUpperCase();
-    }
-
-    function escapeHtml(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function obterEstoquePorMedida(medida) {
-      var chave = normalizarMedida(medida);
-      if (!chave) return { sobrando: 0, faltando: 0 };
-
-      var sob = 0;
-      for (var i = 0; i < state.sobrando.length; i++) {
-        if (normalizarMedida(state.sobrando[i].medida) === chave) {
-          sob += (Number(state.sobrando[i].qtd) || 0);
-        }
-      }
-
-      var fal = 0;
-      for (var k = 0; k < state.faltando.length; k++) {
-        if (normalizarMedida(state.faltando[k].medida) === chave) {
-          fal += (Number(state.faltando[k].qtd) || 0);
-        }
-      }
-
-      return { sobrando: sob, faltando: fal };
-    }
-
-    function obterAlertasFaltandoForaDaGrade() {
-      var listaDia = state.producao[state.diaAtivo] || [];
-      var naGrade = {};
-      for (var i = 0; i < listaDia.length; i++) {
-        var m = normalizarMedida(listaDia[i].medida);
-        if (m) naGrade[m] = true;
-      }
-
-      var agrupados = {};
-      for (var k = 0; k < state.faltando.length; k++) {
-        var item = state.faltando[k];
-        var chave = normalizarMedida(item.medida);
-        if (!chave || naGrade[chave]) continue;
-        if (!agrupados[chave]) {
-          agrupados[chave] = { medida: String(item.medida || '').trim(), qtd: 0 };
-        }
-        agrupados[chave].qtd += (Number(item.qtd) || 0);
-      }
-
-      var resultado = [];
-      for (var prop in agrupados) {
-        if (agrupados[prop].qtd > 0) {
-          resultado.push(agrupados[prop]);
-        }
-      }
-      return resultado;
-    }
-
-    function renderDias() {
-      var bar = document.getElementById('daysBar');
-      var html = '';
-      for (var i = 0; i < DIAS.length; i++) {
-        var d = DIAS[i];
-        var active = (state.diaAtivo === d.id) ? 'active' : '';
-        html += '<button class="day-pill ' + active + '" type="button" onclick="selecionarDia(\'' + d.id + '\')">' + d.curto + '</button>';
-      }
-      bar.innerHTML = html;
-    }
-
-    function selecionarDia(diaId) {
-      state.diaAtivo = diaId;
-      salvarDados();
-      renderTudo();
-    }
-
-    function trocarAba(aba) {
-      var views = document.querySelectorAll('.view');
-      for (var i = 0; i < views.length; i++) {
-        views[i].classList.remove('active');
-      }
-      var alvo = document.getElementById('view-' + aba);
-      if (alvo) alvo.classList.add('active');
-
-      var navs = document.querySelectorAll('.nav-item');
-      for (var j = 0; j < navs.length; j++) {
-        if (navs[j].getAttribute('data-tab') === aba) {
-          navs[j].classList.add('active');
-        } else {
-          navs[j].classList.remove('active');
-        }
-      }
-    }
-
-    function renderProducao() {
-      var diaObj = DIAS[0];
-      for (var d = 0; d < DIAS.length; d++) {
-        if (DIAS[d].id === state.diaAtivo) diaObj = DIAS[d];
-      }
-      document.getElementById('prodDayTitle').textContent = 'Produção na ' + diaObj.nome;
-
-      var lista = state.producao[state.diaAtivo] || [];
-      var faltaRaspar = 0;
-      var jaRaspei = 0;
-      var faltandoDia = 0;
-      var maquinasParadas = 0;
-
-      for (var i = 0; i < lista.length; i++) {
-        var item = lista[i];
-        var qtd = Number(item.qtd) || 0;
-        if (item.raspado) jaRaspei += qtd;
-        else faltaRaspar += qtd;
-        if (item.maquinaParada) maquinasParadas += 1;
-        var est = obterEstoquePorMedida(item.medida);
-        faltandoDia += est.faltando;
-      }
-
-      document.getElementById('statFaltaRaspar').textContent = faltaRaspar;
-      document.getElementById('statJaRaspei').textContent = jaRaspei;
-      document.getElementById('statFaltando').textContent = faltandoDia;
-      document.getElementById('statMaquinas').textContent = maquinasParadas;
-
-      var container = document.getElementById('prodList');
-      if (lista.length === 0) {
-        container.innerHTML = '<div class="empty-state">Nenhum item cadastrado para ' + diaObj.nome + '.<br>Toque em <strong>+ Adicionar</strong> para começar.</div>';
-        return;
-      }
-
-      var html = '';
-      for (var k = 0; k < lista.length; k++) {
-        var it = lista[k];
-        var estoque = obterEstoquePorMedida(it.medida);
-        var badges = '';
-        if (estoque.sobrando > 0) badges += '<span class="badge-mini sobrando">' + estoque.sobrando + '</span>';
-        if (estoque.faltando > 0) badges += '<span class="badge-mini faltando">' + estoque.faltando + '</span>';
-        if (it.maquinaParada) badges += '<span class="badge-mini parada">Parada</span>';
-
-        var cardClass = 'prod-card';
-        if (it.raspado) cardClass += ' done';
-        else if (it.maquinaParada) cardClass += ' parada';
-
-        html += '<div class="' + cardClass + '">' +
-          '<button class="check-btn" type="button" onclick="alternarRaspado(' + it.id + ')">' + (it.raspado ? '✓' : '') + '</button>' +
-          '<div class="prod-info">' +
-            '<div class="prod-title-row"><span class="prod-medida">' + escapeHtml(it.medida) + '</span>' + badges + '</div>' +
-            '<div class="prod-sub"><span>' + (it.raspado ? 'Raspado' : 'Pendente') + '</span></div>' +
-          '</div>' +
-          '<div class="prod-qtd">' + it.qtd + '</div>' +
-          '<div class="card-actions">' +
-            '<button class="icon-btn" type="button" onclick="abrirModal(\'producao\', ' + it.id + ')">✎</button>' +
-            '<button class="icon-btn" type="button" onclick="excluirItem(\'producao\', ' + it.id + ')">✕</button>' +
-          '</div>' +
-        '</div>';
-      }
-      container.innerHTML = html;
-    }
-
-    function renderEstoque(tipo) {
-      var lista = state[tipo] || [];
-      var container = document.getElementById(tipo + 'List');
-      var pillClass = (tipo === 'sobrando') ? 'stock-pill-green' : 'stock-pill-red';
-
-      if (lista.length === 0) {
-        container.innerHTML = '<div class="empty-state">Nenhum registro.</div>';
-        return;
-      }
-
-      var html = '';
-      for (var i = 0; i < lista.length; i++) {
-        var item = lista[i];
-        html += '<div class="stock-card">' +
-          '<div style="display:flex;align-items:center;gap:10px;">' +
-            '<span class="stock-medida">' + escapeHtml(item.medida) + '</span>' +
-            '<span class="' + pillClass + '">' + item.qtd + '</span>' +
-          '</div>' +
-          '<div class="card-actions">' +
-            '<button class="icon-btn" type="button" onclick="abrirModal(\'' + tipo + '\', ' + item.id + ')">✎</button>' +
-            '<button class="icon-btn" type="button" onclick="excluirItem(\'' + tipo + '\', ' + item.id + ')">✕</button>' +
-          '</div>' +
-        '</div>';
-      }
-      container.innerHTML = html;
-    }
-
-    function renderAlertas() {
-      var diaObj = DIAS[0];
-      for (var d = 0; d < DIAS.length; d++) {
-        if (DIAS[d].id === state.diaAtivo) diaObj = DIAS[d];
-      }
-      var alertas = obterAlertasFaltandoForaDaGrade();
-      document.getElementById('alertDesc').textContent = 'Medidas faltando que não estão na grade de produção de ' + diaObj.nome + ':';
-
-      var container = document.getElementById('alertasList');
-      if (alertas.length === 0) {
-        container.innerHTML = '<div class="empty-state">Nenhum alerta para ' + diaObj.nome + '.</div>';
-        return;
-      }
-
-      var html = '';
-      for (var i = 0; i < alertas.length; i++) {
-        html += '<div class="stock-card">' +
-          '<span class="stock-medida">' + escapeHtml(alertas[i].medida) + '</span>' +
-          '<span class="alert-number-red">' + alertas[i].qtd + '</span>' +
-        '</div>';
-      }
-      container.innerHTML = html;
-    }
-
-    function renderPainel() {
-      var listaHoje = state.producao[state.diaAtivo] || [];
-      var hojeTotal = 0;
-      var hojeRaspados = 0;
-      for (var i = 0; i < listaHoje.length; i++) {
-        var qh = Number(listaHoje[i].qtd) || 0;
-        hojeTotal += qh;
-        if (listaHoje[i].raspado) hojeRaspados += qh;
-      }
-
-      var semanaTotal = 0;
-      var semanaRaspados = 0;
-      for (var d = 0; d < DIAS.length; d++) {
-        var l = state.producao[DIAS[d].id] || [];
-        for (var k = 0; k < l.length; k++) {
-          var qs = Number(l[k].qtd) || 0;
-          semanaTotal += qs;
-          if (l[k].raspado) semanaRaspados += qs;
-        }
-      }
-
-      document.getElementById('painelHoje').textContent = hojeRaspados;
-      document.getElementById('painelHojeSub').textContent = 'de ' + hojeTotal + ' pneus';
-      document.getElementById('painelSemana').textContent = semanaRaspados;
-      document.getElementById('painelSemanaSub').textContent = 'de ' + semanaTotal + ' pneus';
-      document.getElementById('painelMes').textContent = state.historicoAcumulado.mesBase + semanaRaspados;
-      document.getElementById('painelAno').textContent = state.historicoAcumulado.anoBase + semanaRaspados;
-    }
-
-    function atualizarBadges() {
-      var totSob = 0;
-      for (var i = 0; i < state.sobrando.length; i++) totSob += (Number(state.sobrando[i].qtd) || 0);
-
-      var totFal = 0;
-      for (var j = 0; j < state.faltando.length; j++) totFal += (Number(state.faltando[j].qtd) || 0);
-
-      document.getElementById('badgeSobrando').textContent = totSob;
-      document.getElementById('badgeFaltando').textContent = totFal;
-
-      var alertas = obterAlertasFaltandoForaDaGrade();
-      document.getElementById('badgeAlertas').style.display = alertas.length > 0 ? 'inline-flex' : 'none';
-    }
-
-    function renderTudo() {
-      renderDias();
-      renderProducao();
-      renderEstoque('sobrando');
-      renderEstoque('faltando');
-      renderAlertas();
-      renderPainel();
-      atualizarBadges();
-    }
-
-    function alternarRaspado(id) {
-      var lista = state.producao[state.diaAtivo] || [];
-      for (var i = 0; i < lista.length; i++) {
-        if (lista[i].id === id) {
-          lista[i].raspado = !lista[i].raspado;
-          break;
-        }
-      }
-      salvarDados();
-      renderTudo();
-    }
-
-    function abrirModal(tipo, id) {
-      modalTipo = tipo;
-      editandoId = (typeof id === 'number') ? id : null;
-
-      var medidaInput = document.getElementById('inputMedida');
-      var qtdInput = document.getElementById('inputQtd');
-      var paradaInput = document.getElementById('inputMaquinaParada');
-      document.getElementById('groupMaquinaParada').style.display = (tipo === 'producao') ? 'block' : 'none';
-
-      var item = null;
-      if (editandoId !== null) {
-        var lista = (tipo === 'producao') ? state.producao[state.diaAtivo] : state[tipo];
-        for (var i = 0; i < lista.length; i++) {
-          if (lista[i].id === editandoId) {
-            item = lista[i];
-            break;
-          }
-        }
-      }
-
-      if (item) {
-        document.getElementById('modalTitle').textContent = 'Editar Item';
-        medidaInput.value = item.medida;
-        qtdInput.value = item.qtd;
-        paradaInput.checked = !!item.maquinaParada;
-      } else {
-        document.getElementById('modalTitle').textContent = 'Adicionar Item';
-        medidaInput.value = '';
-        qtdInput.value = '';
-        paradaInput.checked = false;
-      }
-
-      atualizarAvisoEstoqueModal();
-      document.getElementById('modalBackdrop').classList.add('open');
-    }
-
-    function atualizarAvisoEstoqueModal() {
-      var alertEl = document.getElementById('liveStockAlert');
-      if (modalTipo !== 'producao') {
-        alertEl.className = 'live-stock-alert';
-        alertEl.textContent = '';
-        return;
-      }
-      var est = obterEstoquePorMedida(document.getElementById('inputMedida').value);
-      if (est.sobrando > 0) {
-        alertEl.className = 'live-stock-alert sobrando';
-        alertEl.textContent = 'Atenção: já existem ' + est.sobrando + ' pneus dessa medida sobrando!';
-      } else if (est.faltando > 0) {
-        alertEl.className = 'live-stock-alert faltando';
-        alertEl.textContent = 'Atenção: estão faltando ' + est.faltando + ' pneus dessa medida!';
-      } else {
-        alertEl.className = 'live-stock-alert';
-        alertEl.textContent = '';
-      }
-    }
-
-    function salvarItem() {
-      var medida = document.getElementById('inputMedida').value.trim();
-      var qtd = parseInt(document.getElementById('inputQtd').value, 10);
-      var parada = document.getElementById('inputMaquinaParada').checked;
-
-      if (!medida || isNaN(qtd) || qtd <= 0) {
-        alert('Preencha a medida e uma quantidade válida.');
-        return;
-      }
-
-      var lista = (modalTipo === 'producao') ? state.producao[state.diaAtivo] : state[modalTipo];
-
-      if (editandoId !== null) {
-        for (var i = 0; i < lista.length; i++) {
-          if (lista[i].id === editandoId) {
-            lista[i].medida = medida;
-            lista[i].qtd = qtd;
-            if (modalTipo === 'producao') lista[i].maquinaParada = parada;
-            break;
-          }
-        }
-      } else {
-        var novo = { id: Date.now() + Math.floor(Math.random() * 1000), medida: medida, qtd: qtd };
-        if (modalTipo === 'producao') {
-          novo.raspado = false;
-          novo.maquinaParada = parada;
-        }
-        lista.push(novo);
-      }
-
-      salvarDados();
-      fecharModal();
-      renderTudo();
-    }
-
-    function excluirItem(tipo, id) {
-      if (tipo === 'producao') {
-        state.producao[state.diaAtivo] = (state.producao[state.diaAtivo] || []).filter(function(i) { return i.id !== id; });
-      } else {
-        state[tipo] = (state[tipo] || []).filter(function(i) { return i.id !== id; });
-      }
-      salvarDados();
-      renderTudo();
-    }
-
-    function fecharSemana() {
-      var semanaRaspados = 0;
-      for (var d = 0; d < DIAS.length; d++) {
-        var l = state.producao[DIAS[d].id] || [];
-        for (var i = 0; i < l.length; i++) {
-          if (l[i].raspado) semanaRaspados += (Number(l[i].qtd) || 0);
-        }
-      }
-      if (!confirm('Deseja somar os ' + semanaRaspados + ' pneus raspados desta semana ao histórico e limpar a semana?')) return;
-      state.historicoAcumulado.mesBase += semanaRaspados;
-      state.historicoAcumulado.anoBase += semanaRaspados;
-      for (var j = 0; j < DIAS.length; j++) state.producao[DIAS[j].id] = [];
-      salvarDados();
-      renderTudo();
-    }
-
-    function zerarTudo() {
-      if (!confirm('Tem certeza que deseja apagar todos os dados salvos?')) return;
-      state = JSON.parse(JSON.stringify(dadosIniciais));
-      salvarDados();
-      renderTudo();
-    }
-
-    function fecharModal() {
-      document.getElementById('modalBackdrop').classList.remove('open');
-    }
-
-    function fecharModalSeFora(e) {
-      if (e && e.target && e.target.id === 'modalBackdrop') fecharModal();
-    }
-
-    renderTudo();
-  </script>
-</body>
-</html>
+        <button class="btn-primary" type="button" onclick="salvarIt
