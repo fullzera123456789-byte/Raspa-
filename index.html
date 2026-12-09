@@ -18,40 +18,35 @@
       --border-subtle: rgba(255, 255, 255, 0.08);
       --accent-purple: #5b52f6;
       --accent-purple-soft: rgba(91, 82, 246, 0.18);
-      --accent-green: #22c55e;
-      --accent-amber: #f59e0b;
-      --accent-red: #ef4444;
-      --text-primary: #f4f4f8;
-      --text-secondary: #9d9bb0;
-      --text-muted: #6c6a80;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --green-border: rgba(34, 197, 94, 0.45);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --red-border: rgba(239, 68, 68, 0.45);
+      --amber: #f59e0b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-    }
-
-    html, body {
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-app);
       color: var(--text-primary);
       min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    .app-shell {
-      max-width: 540px;
-      margin: 0 auto;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       padding-bottom: 84px;
     }
 
-    /* Cabeçalho roxo escuro */
-    .top-header {
+    /* Cabeçalho */
+    header {
       background-color: var(--bg-header);
       padding: 16px 16px 14px;
       border-bottom: 1px solid var(--border-subtle);
@@ -60,434 +55,489 @@
       z-index: 20;
     }
 
-    .header-row {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .brand-left {
+    .brand {
       display: flex;
       align-items: center;
       gap: 12px;
-      min-width: 0;
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
-      background: linear-gradient(135deg, rgba(91, 82, 246, 0.28), rgba(91, 82, 246, 0.1));
-      border: 1px solid rgba(129, 122, 255, 0.35);
+      background: var(--accent-purple-soft);
+      border: 1px solid rgba(91, 82, 246, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      color: #818cf8;
     }
 
-    .brand-icon svg {
-      width: 22px;
-      height: 22px;
-      color: #8f88ff;
-    }
-
-    .title-group h1 {
-      margin: 0;
-      font-size: 1.08rem;
+    .brand h1 {
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-primary);
+      line-height: 1.2;
     }
 
-    .title-group p {
-      margin: 2px 0 0;
-      font-size: 0.75rem;
+    .brand p {
+      font-size: 12px;
       color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      margin-top: 2px;
     }
 
-    .save-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: #6ee7b7;
+    .brand p span {
+      color: var(--green);
       font-weight: 600;
     }
 
-    .btn-reset-day {
+    .icon-btn {
       width: 38px;
       height: 38px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
     }
 
-    .btn-reset-day:active {
-      transform: scale(0.96);
-      background: rgba(255, 255, 255, 0.1);
+    .icon-btn:active {
+      transform: scale(0.95);
     }
 
-    /* Dias da semana */
-    .days-strip {
+    /* Seletor de Dias */
+    .days-bar {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 6px;
-      margin-top: 14px;
     }
 
-    .day-btn {
-      position: relative;
-      border: 1px solid var(--border-subtle);
+    .day-pill {
       background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       border-radius: 10px;
-      padding: 8px 4px;
-      font-size: 0.8rem;
+      padding: 8px 0;
+      font-size: 13px;
       font-weight: 600;
+      text-align: center;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
+      transition: all 0.15s ease;
     }
 
-    .day-btn.active {
+    .day-pill.active {
       background: var(--accent-purple);
-      border-color: #7c74ff;
-      color: #ffffff;
+      border-color: var(--accent-purple);
+      color: #fff;
       box-shadow: 0 4px 14px rgba(91, 82, 246, 0.35);
     }
 
-    .day-dot {
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent-green);
-      opacity: 0;
+    /* Conteúdo Principal */
+    main {
+      padding: 18px 16px;
+      max-width: 600px;
+      margin: 0 auto;
     }
 
-    .day-dot.has-done {
-      opacity: 1;
+    .view {
+      display: none;
     }
 
-    .day-btn.active .day-dot.has-done {
-      background: #bbf7d0;
-    }
-
-    /* Conteúdo principal */
-    .main-content {
-      padding: 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .view.active {
+      display: block;
     }
 
     .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .section-header h2 {
-      margin: 0;
-      font-size: 1.05rem;
+    .section-title {
+      font-size: 17px;
       font-weight: 700;
-      color: var(--text-primary);
     }
 
-    .btn-add {
+    .btn-primary {
       background: var(--accent-purple);
       color: #fff;
       border: none;
-      border-radius: 10px;
-      padding: 8px 13px;
-      font-size: 0.82rem;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 13px;
       font-weight: 600;
-      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(91, 82, 246, 0.3);
     }
 
-    .btn-add:active {
+    .btn-green {
+      background: var(--green);
+      color: #052e16;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-primary:active {
       transform: scale(0.97);
     }
 
-    /* 4 Cartões de resumo */
+    /* Cards de Resumo (2x2) */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-bottom: 18px;
     }
 
     .stat-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      padding: 13px 14px;
     }
 
     .stat-label {
-      font-size: 0.78rem;
+      font-size: 12px;
       color: var(--text-secondary);
-      font-weight: 500;
+      margin-bottom: 6px;
     }
 
     .stat-value {
-      font-size: 1.55rem;
+      font-size: 24px;
       font-weight: 800;
       line-height: 1.1;
     }
 
-    .val-amber { color: var(--accent-amber); }
-    .val-green { color: var(--accent-green); }
-    .val-red { color: var(--accent-red); }
-    .val-neutral { color: var(--text-primary); }
+    .val-amber { color: var(--amber); }
+    .val-green { color: var(--green); }
+    .val-red { color: var(--red); }
+    .val-white { color: var(--text-primary); }
 
-    /* Lista numerada */
-    .items-list {
+    /* Lista de Itens */
+    .item-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
     }
 
-    .item-card {
+    .prod-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .prod-card.done {
+      border-color: rgba(34, 197, 94, 0.35);
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.06) 0%, var(--bg-card) 100%);
+    }
+
+    .prod-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .index-num {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      width: 14px;
+      text-align: center;
+    }
+
+    .check-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 2px solid #475569;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: transparent;
+      transition: all 0.15s;
+    }
+
+    .prod-card.done .check-box {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+
+    .prod-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .prod-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .prod-medida {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .prod-dot {
+      color: var(--text-muted);
+    }
+
+    .prod-qtd {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .prod-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Badges integrados de Sobrando / Faltando na Grade */
+    .badge-sobrando {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .badge-faltando {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .action-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .action-icon:active {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Cards das Abas Sobrando (Verde) e Faltando (Vermelho) */
+    .stock-card-green {
+      background: linear-gradient(90deg, var(--green-soft) 0%, var(--bg-card) 100%);
+      border: 1px solid var(--green-border);
+      border-radius: 14px;
+      padding: 13px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .item-left {
+    .stock-card-red {
+      background: linear-gradient(90deg, var(--red-soft) 0%, var(--bg-card) 100%);
+      border: 1px solid var(--red-border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stock-main {
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 0;
-      flex: 1;
+      flex-wrap: wrap;
     }
 
-    .item-index {
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .check-btn {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      border: 2px solid var(--accent-green);
-      background: transparent;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      padding: 0;
-    }
-
-    .check-btn.checked {
-      background: var(--accent-green);
-      border-color: var(--accent-green);
-    }
-
-    .item-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .item-title {
-      font-size: 0.95rem;
-      font-weight: 700;
+    .stock-medida {
+      font-size: 16px;
+      font-weight: 800;
       color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
     }
 
-    .item-meta {
-      margin-top: 4px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 2px 8px;
+    .stock-pill-green {
+      background: var(--green);
+      color: #052e16;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
       border-radius: 999px;
-      display: inline-block;
     }
 
-    .badge-done {
-      background: rgba(34, 197, 94, 0.16);
-      color: #4ade80;
+    .stock-pill-red {
+      background: var(--red);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
-    .badge-missing {
-      background: rgba(239, 68, 68, 0.16);
-      color: #f87171;
+    /* Painel Estatísticas */
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .badge-leftover {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-    }
-
-    .badge-pending {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-secondary);
-    }
-
-    .item-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .icon-btn:hover {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-primary);
-    }
-
-    .icon-btn.delete:hover {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-    }
-
-    /* Outras abas */
     .panel-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
     }
 
-    .panel-card h3 {
-      margin: 0;
-      font-size: 0.95rem;
+    .panel-period {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .panel-big {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .chart-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .chart-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-primary);
+    }
+
+    .bars-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 130px;
+      padding-top: 10px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .bar-val {
+      font-size: 11px;
+      color: var(--text-secondary);
       font-weight: 700;
     }
 
-    .panel-card p {
-      margin: 0;
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-      line-height: 1.4;
-    }
-
-    .field-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .field-row label {
-      font-size: 0.86rem;
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    input[type="text"],
-    input[type="number"],
-    textarea,
-    select {
+    .bar-track {
       width: 100%;
-      background: var(--bg-card-elevated);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
-    }
-
-    input[type="number"].small-num {
-      width: 96px;
-      text-align: center;
-    }
-
-    textarea {
-      min-height: 92px;
-      resize: vertical;
-    }
-
-    .btn-row {
+      max-width: 28px;
+      height: 82px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 8px;
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      align-items: flex-end;
+      overflow: hidden;
     }
 
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
+    .bar-fill {
+      width: 100%;
+      background: var(--accent-purple);
+      border-radius: 8px;
+      transition: height 0.3s ease;
+    }
+
+    .bar-fill.today {
+      background: var(--green);
+    }
+
+    .bar-day {
+      font-size: 11px;
+      color: var(--text-muted);
       font-weight: 600;
-      cursor: pointer;
     }
 
-    .btn-danger-outline {
-      background: rgba(239, 68, 68, 0.12);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
+    /* Estado Vazio */
     .empty-state {
       text-align: center;
       padding: 28px 16px;
@@ -495,56 +545,70 @@
       border: 1px dashed var(--border-subtle);
       border-radius: 14px;
       color: var(--text-secondary);
-      font-size: 0.86rem;
+      font-size: 13px;
     }
 
-    /* 5 Abas inferiores */
-    .bottom-nav {
+    /* Navegação Inferior */
+    nav.bottom-nav {
       position: fixed;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 540px;
+      left: 0;
+      right: 0;
       background: var(--bg-header);
       border-top: 1px solid var(--border-subtle);
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 10px;
       z-index: 30;
     }
 
-    .nav-tab {
-      background: transparent;
+    .nav-item {
+      background: none;
       border: none;
-      border-radius: 10px;
-      padding: 7px 4px;
       color: var(--text-secondary);
-      font-size: 0.72rem;
+      font-size: 12px;
       font-weight: 600;
+      padding: 6px 4px;
+      border-radius: 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 3px;
+      gap: 4px;
       cursor: pointer;
     }
 
-    .nav-tab.active {
-      background: var(--accent-purple);
-      color: #ffffff;
+    .nav-item.active {
+      color: #a5b4fc;
+      background: var(--accent-purple-soft);
     }
 
-    /* Modal de edição / adição */
+    .nav-item.active[data-tab="sobrando"] {
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .nav-item.active[data-tab="faltando"] {
+      color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .nav-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 4, 10, 0.78);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      padding: 16px;
       z-index: 50;
+      padding: 12px;
     }
 
     .modal-backdrop.open {
@@ -552,627 +616,706 @@
     }
 
     .modal-box {
-      width: 100%;
-      max-width: 420px;
-      background: var(--bg-header);
+      background: var(--bg-card-elevated);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
       padding: 18px;
+      animation: slideUp 0.18s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .form-input {
+      width: 100%;
+      background: var(--bg-app);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-input:focus {
+      border-color: var(--accent-purple);
+    }
+
+    /* Aviso automático ao digitar medida na grade de produção */
+    .live-stock-alert {
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-box h3 {
-      margin: 0;
-      font-size: 1rem;
-    }
-
-    .modal-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .modal-box label {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
+      gap: 6px;
     }
 
     .modal-footer {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
-      margin-top: 4px;
+      margin-top: 16px;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="top-header">
-      <div class="header-row">
-        <div class="brand-left">
-          <div class="brand-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="8"></circle>
-              <circle cx="12" cy="12" r="3"></circle>
-              <line x1="12" y1="2" x2="12" y2="5"></line>
-              <line x1="12" y1="19" x2="12" y2="22"></line>
-              <line x1="2" y1="12" x2="5" y2="12"></line>
-              <line x1="19" y1="12" x2="22" y2="12"></line>
-            </svg>
-          </div>
-          <div class="title-group">
-            <h1>Controle da Raspa</h1>
-            <p>Semana de segunda a domingo · <span class="save-pill">salvo automático ✓</span></p>
-          </div>
-        </div>
-        <button type="button" class="btn-reset-day" id="btnResetDay" title="Limpar marcações do dia">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
+
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
           </svg>
-        </button>
+        </div>
+        <div>
+          <h1>Controle da Raspa</h1>
+          <p>Semana de segunda a domingo · <span id="saveStatus">salvo automaticamente</span></p>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="resetarDiaAtual()" title="Reiniciar marcações do dia">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+      </button>
+    </div>
+
+    <div class="days-bar" id="daysBar"></div>
+  </header>
+
+  <main>
+    <!-- ABA 1: PRODUÇÃO -->
+    <section id="view-producao" class="view active">
+      <div class="section-header">
+        <h2 class="section-title" id="prodDayTitle">Produção na Sexta</h2>
+        <button class="btn-primary" onclick="abrirModal('producao')">+ Adicionar</button>
       </div>
 
-      <nav class="days-strip" id="daysStrip" aria-label="Dias da semana"></nav>
-    </header>
+      <div class="summary-grid">
+        <div class="stat-card">
+          <div class="stat-label">Falta raspar</div>
+          <div class="stat-value val-amber" id="statFaltaRaspar">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Já raspei</div>
+          <div class="stat-value val-green" id="statJaRaspei">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Faltando</div>
+          <div class="stat-value val-red" id="statFaltando">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Máquinas paradas</div>
+          <div class="stat-value val-white" id="statMaquinas">0</div>
+        </div>
+      </div>
 
-    <main class="main-content" id="mainContent"></main>
-  </div>
+      <div class="item-list" id="listaProducao"></div>
+    </section>
 
-  <nav class="bottom-nav" aria-label="Navegação principal">
-    <button type="button" class="nav-tab active" data-tab="producao">
+    <!-- ABA 2: SOBRANDO (VERDE) -->
+    <section id="view-sobrando" class="view">
+      <div class="section-header">
+        <h2 class="section-title" style="color: var(--green);">Sobrando no Estoque</h2>
+        <button class="btn-primary btn-green" onclick="abrirModal('sobrando')">+ Adicionar</button>
+      </div>
+      <div class="item-list" id="listaSobrando"></div>
+    </section>
+
+    <!-- ABA 3: FALTANDO (VERMELHO) -->
+    <section id="view-faltando" class="view">
+      <div class="section-header">
+        <h2 class="section-title" style="color: var(--red);">Faltando na Grade</h2>
+        <button class="btn-primary btn-red" onclick="abrirModal('faltando')">+ Adicionar</button>
+      </div>
+      <div class="item-list" id="listaFaltando"></div>
+    </section>
+
+    <!-- ABA 4: PAINEL (ESTATÍSTICAS) -->
+    <section id="view-painel" class="view">
+      <div class="section-header">
+        <h2 class="section-title">Painel de Raspagem</h2>
+      </div>
+
+      <div class="panel-grid">
+        <div class="panel-card">
+          <div class="panel-period">Hoje (<span id="painelDiaNome">Sex</span>)</div>
+          <div class="panel-big" id="painelDiaVal">0</div>
+          <div class="panel-sub" id="painelDiaMeta">de 0 programados</div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-period">Semana</div>
+          <div class="panel-big" id="painelSemanaVal">0</div>
+          <div class="panel-sub" id="painelSemanaMeta">de 0 programados</div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-period">Mês</div>
+          <div class="panel-big" id="painelMesVal">0</div>
+          <div class="panel-sub">pneus raspados</div>
+        </div>
+        <div class="panel-card">
+          <div class="panel-period">Ano</div>
+          <div class="panel-big" id="painelAnoVal">0</div>
+          <div class="panel-sub">pneus raspados</div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <div class="chart-title">Raspagem por dia da semana</div>
+        <div class="bars-row" id="weekChart"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- NAVEGAÇÃO INFERIOR -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="producao" onclick="trocarAba('producao')">
       <span>Produção</span>
     </button>
-    <button type="button" class="nav-tab" data-tab="sobrando">
-      <span>Sobrando</span>
+    <button class="nav-item" data-tab="sobrando" onclick="trocarAba('sobrando')">
+      <span>Sobrando <span class="nav-badge" id="badgeNavSobrando" style="background: var(--green-soft); color: var(--green);">0</span></span>
     </button>
-    <button type="button" class="nav-tab" data-tab="faltando">
-      <span>Faltando</span>
+    <button class="nav-item" data-tab="faltando" onclick="trocarAba('faltando')">
+      <span>Faltando <span class="nav-badge" id="badgeNavFaltando" style="background: var(--red-soft); color: var(--red);">0</span></span>
     </button>
-    <button type="button" class="nav-tab" data-tab="alerta">
-      <span>Alerta</span>
-    </button>
-    <button type="button" class="nav-tab" data-tab="painel">
+    <button class="nav-item" data-tab="painel" onclick="trocarAba('painel')">
       <span>Painel</span>
     </button>
   </nav>
 
-  <div class="modal-backdrop" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <!-- MODAL DE ADICIONAR / EDITAR -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="fecharModalSeFora(event)">
     <div class="modal-box">
-      <h3 id="modalTitle">Item da Raspa</h3>
-      <div>
-        <label for="inputCode">Código / Identificação</label>
-        <input type="text" id="inputCode" placeholder="Ex: P1, DR, MP1, 65" />
+      <div class="modal-title" id="modalTitle">Adicionar Medida</div>
+
+      <div class="form-group">
+        <label for="inputMedida">Medida</label>
+        <input type="text" id="inputMedida" class="form-input" placeholder="Ex: MP1, P1, DR, 295/80..." oninput="verificarEstoqueAoDigitar()" />
+        <div class="live-stock-alert" id="liveStockAlert"></div>
       </div>
-      <div class="modal-grid-2">
-        <div>
-          <label for="inputQty">Quantidade</label>
-          <input type="number" id="inputQty" min="0" step="1" />
-        </div>
-        <div>
-          <label for="inputMissing">Faltando</label>
-          <input type="number" id="inputMissing" min="0" step="1" />
-        </div>
+
+      <div class="form-group">
+        <label for="inputQtd" id="labelQtd">Quantidade</label>
+        <input type="number" id="inputQtd" class="form-input" placeholder="Ex: 25" min="0" />
       </div>
-      <div class="modal-grid-2">
-        <div>
-          <label for="inputLeftover">Sobrando</label>
-          <input type="number" id="inputLeftover" min="0" step="1" />
-        </div>
-        <div>
-          <label for="inputChecked">Status</label>
-          <select id="inputChecked">
-            <option value="false">Pendente</option>
-            <option value="true">Raspado (Concluído)</option>
-          </select>
-        </div>
+
+      <div class="form-group" id="groupMaquinaParada" style="display: none;">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" id="inputMaquinaParada" style="width: 18px; height: 18px;" />
+          <span>Máquina parada nesta medida</span>
+        </label>
       </div>
-      <div>
-        <label for="inputNote">Observação / Alerta</label>
-        <input type="text" id="inputNote" placeholder="Opcional" />
-      </div>
+
       <div class="modal-footer">
-        <button type="button" class="btn-secondary" id="btnCancelModal">Cancelar</button>
-        <button type="button" class="btn-add" id="btnSaveModal">Salvar</button>
+        <button class="btn-ghost" onclick="fecharModal()">Cancelar</button>
+        <button class="btn-primary" id="btnSalvarModal" onclick="salvarModal()">Salvar</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'controle_da_raspa_github_v1';
-
-    const DAYS = [
-      { key: 'seg', short: 'Seg', full: 'Segunda' },
-      { key: 'ter', short: 'Ter', full: 'Terça' },
-      { key: 'qua', short: 'Qua', full: 'Quarta' },
-      { key: 'qui', short: 'Qui', full: 'Quinta' },
-      { key: 'sex', short: 'Sex', full: 'Sexta' },
-      { key: 'sab', short: 'Sáb', full: 'Sábado' },
-      { key: 'dom', short: 'Dom', full: 'Domingo' }
+    const DIAS = [
+      { id: 'seg', curto: 'Seg', completo: 'na Segunda' },
+      { id: 'ter', curto: 'Ter', completo: 'na Terça' },
+      { id: 'qua', curto: 'Qua', completo: 'na Quarta' },
+      { id: 'qui', curto: 'Qui', completo: 'na Quinta' },
+      { id: 'sex', curto: 'Sex', completo: 'na Sexta' },
+      { id: 'sab', curto: 'Sáb', completo: 'no Sábado' },
+      { id: 'dom', curto: 'Dom', completo: 'no Domingo' }
     ];
 
-    function defaultItemsForDay(dayKey) {
-      if (dayKey === 'sex') {
-        return [
-          { id: 'item-1', code: 'P1', qty: 25, missing: 0, leftover: 0, checked: false, note: '' },
-          { id: 'item-2', code: 'DR', qty: 25, missing: 0, leftover: 0, checked: false, note: '' },
-          { id: 'item-3', code: 'MP1', qty: 25, missing: 1, leftover: 0, checked: false, note: '' },
-          { id: 'item-4', code: '65', qty: 25, missing: 0, leftover: 0, checked: true, note: '' }
-        ];
+    const STORAGE_KEY = 'controle_raspa_v2';
+
+    const dadosIniciais = {
+      diaAtivo: 'sex',
+      producao: {
+        seg: [], ter: [], qua: [], qui: [],
+        sex: [
+          { id: 1, medida: 'P1', qtd: 25, concluido: false, maquinaParada: false },
+          { id: 2, medida: 'DR', qtd: 25, concluido: false, maquinaParada: false },
+          { id: 3, medida: 'MP1', qtd: 25, concluido: false, maquinaParada: false },
+          { id: 4, medida: '65', qtd: 25, concluido: true, maquinaParada: false }
+        ],
+        sab: [], dom: []
+      },
+      sobrando: [
+        { id: 101, medida: 'MP1', qtd: 3 }
+      ],
+      faltando: [
+        { id: 201, medida: 'MP1', qtd: 1 }
+      ],
+      historicoAcumulado: {
+        mesBase: 0,
+        anoBase: 0
       }
-      return [
-        { id: dayKey + '-1', code: 'P1', qty: 25, missing: 0, leftover: 0, checked: false, note: '' },
-        { id: dayKey + '-2', code: 'DR', qty: 25, missing: 0, leftover: 0, checked: false, note: '' },
-        { id: dayKey + '-3', code: 'MP1', qty: 25, missing: 0, leftover: 0, checked: false, note: '' }
-      ];
+    };
+
+    let state = carregarDados();
+    let abaAtiva = 'producao';
+    let modalTipo = 'producao';
+    let editandoId = null;
+
+    function carregarDados() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        if (salvo) return JSON.parse(salvo);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(dadosIniciais));
     }
 
-    function createInitialState() {
-      const daysData = {};
-      DAYS.forEach((d) => {
-        daysData[d.key] = {
-          items: defaultItemsForDay(d.key),
-          stoppedMachines: 0,
-          alertNote: ''
-        };
+    function salvarDados() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const el = document.getElementById('saveStatus');
+      el.textContent = 'salvo agora';
+      setTimeout(() => { el.textContent = 'salvo automaticamente'; }, 1200);
+    }
+
+    function normalizar(str) {
+      return (str || '').trim().toUpperCase();
+    }
+
+    function buscarSobrando(medida) {
+      const alvo = normalizar(medida);
+      return state.sobrando
+        .filter(item => normalizar(item.medida) === alvo)
+        .reduce((acc, item) => acc + Number(item.qtd || 0), 0);
+    }
+
+    function buscarFaltando(medida) {
+      const alvo = normalizar(medida);
+      return state.faltando
+        .filter(item => normalizar(item.medida) === alvo)
+        .reduce((acc, item) => acc + Number(item.qtd || 0), 0);
+    }
+
+    function renderDias() {
+      const bar = document.getElementById('daysBar');
+      bar.innerHTML = DIAS.map(d => `
+        <button class="day-pill ${state.diaAtivo === d.id ? 'active' : ''}" onclick="selecionarDia('${d.id}')">
+          ${d.curto}
+        </button>
+      `).join('');
+    }
+
+    function selecionarDia(diaId) {
+      state.diaAtivo = diaId;
+      salvarDados();
+      renderTudo();
+    }
+
+    function trocarAba(tab) {
+      abaAtiva = tab;
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tab).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
       });
-      return {
-        selectedDay: 'sex',
-        activeTab: 'producao',
-        days: daysData
-      };
+
+      renderTudo();
     }
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
-        const parsed = JSON.parse(raw);
-        const base = createInitialState();
-        return {
-          selectedDay: DAYS.some((d) => d.key === parsed.selectedDay) ? parsed.selectedDay : base.selectedDay,
-          activeTab: ['producao', 'sobrando', 'faltando', 'alerta', 'painel'].includes(parsed.activeTab)
-            ? parsed.activeTab
-            : base.activeTab,
-          days: Object.fromEntries(
-            DAYS.map((d) => {
-              const savedDay = parsed.days && parsed.days[d.key] ? parsed.days[d.key] : null;
-              return [
-                d.key,
-                savedDay
-                  ? {
-                      items: Array.isArray(savedDay.items) ? savedDay.items : defaultItemsForDay(d.key),
-                      stoppedMachines: Number(savedDay.stoppedMachines) || 0,
-                      alertNote: typeof savedDay.alertNote === 'string' ? savedDay.alertNote : ''
-                    }
-                  : base.days[d.key]
-              ];
-            })
-          )
-        };
-      } catch (e) {
-        return createInitialState();
-      }
-    }
+    function renderProducao() {
+      const diaObj = DIAS.find(d => d.id === state.diaAtivo) || DIAS[4];
+      document.getElementById('prodDayTitle').textContent = `Produção ${diaObj.completo}`;
 
-    let state = loadState();
-    let editingItemId = null;
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-      }
-    }
-
-    function currentDayObj() {
-      return state.days[state.selectedDay];
-    }
-
-    function currentDayMeta() {
-      return DAYS.find((d) => d.key === state.selectedDay) || DAYS[4];
-    }
-
-    function computeStats(dayObj) {
-      const items = dayObj.items || [];
+      const lista = state.producao[state.diaAtivo] || [];
       let faltaRaspar = 0;
       let jaRaspei = 0;
-      let faltando = 0;
+      let maquinasParadas = 0;
 
-      items.forEach((item) => {
-        const qty = Number(item.qty) || 0;
-        const miss = Number(item.missing) || 0;
-        if (item.checked) {
-          jaRaspei += qty;
-        } else {
-          faltaRaspar += qty;
-        }
-        faltando += miss;
+      lista.forEach(item => {
+        const q = Number(item.qtd || 0);
+        if (item.concluido) jaRaspei += q;
+        else faltaRaspar += q;
+        if (item.maquinaParada) maquinasParadas += 1;
       });
 
-      return {
-        faltaRaspar,
-        jaRaspei,
-        faltando,
-        maquinasParadas: Number(dayObj.stoppedMachines) || 0
+      const totalFaltandoGeral = state.faltando.reduce((acc, i) => acc + Number(i.qtd || 0), 0);
+
+      document.getElementById('statFaltaRaspar').textContent = faltaRaspar;
+      document.getElementById('statJaRaspei').textContent = jaRaspei;
+      document.getElementById('statFaltando').textContent = totalFaltandoGeral;
+      document.getElementById('statMaquinas').textContent = maquinasParadas;
+
+      const container = document.getElementById('listaProducao');
+      if (lista.length === 0) {
+        container.innerHTML = `<div class="empty-state">Nenhuma medida programada ${diaObj.completo}.<br>Toque em <strong>+ Adicionar</strong> para montar a grade.</div>`;
+        return;
+      }
+
+      container.innerHTML = lista.map((item, idx) => {
+        const qtdSobrando = buscarSobrando(item.medida);
+        const qtdFaltando = buscarFaltando(item.medida);
+
+        let badgesHtml = '';
+        if (qtdSobrando > 0) {
+          badgesHtml += `<span class="badge-sobrando">Sobrando: ${qtdSobrando}</span>`;
+        }
+        if (qtdFaltando > 0) {
+          badgesHtml += `<span class="badge-faltando">Faltando: ${qtdFaltando}</span>`;
+        }
+
+        const statusTexto = item.concluido ? 'Raspado' : 'Pendente';
+
+        return `
+          <div class="prod-card ${item.concluido ? 'done' : ''}">
+            <div class="prod-left">
+              <span class="index-num">${idx + 1}</span>
+              <button class="check-box" onclick="alternarConcluido(${item.id})" aria-label="Marcar como raspado">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </button>
+              <div class="prod-info">
+                <div class="prod-title-row">
+                  <span class="prod-medida">${escapeHtml(item.medida)}</span>
+                  <span class="prod-dot">·</span>
+                  <span class="prod-qtd">${item.qtd}</span>
+                </div>
+                <div class="prod-sub">
+                  <span>${statusTexto}</span>
+                  ${badgesHtml}
+                </div>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="action-icon" onclick="editarItem('producao', ${item.id})" title="Editar">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </button>
+              <button class="action-icon" onclick="excluirItem('producao', ${item.id})" title="Excluir">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderSobrando() {
+      const container = document.getElementById('listaSobrando');
+      if (state.sobrando.length === 0) {
+        container.innerHTML = `<div class="empty-state">Nenhum pneu sobrando registrado.<br>Toque em <strong>+ Adicionar</strong> para informar a medida e a quantidade.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.sobrando.map(item => `
+        <div class="stock-card-green">
+          <div class="stock-main">
+            <span class="stock-medida">${escapeHtml(item.medida)}</span>
+            <span class="stock-pill-green">+${item.qtd} sobrando</span>
+          </div>
+          <div class="card-actions">
+            <button class="action-icon" onclick="editarItem('sobrando', ${item.id})" title="Editar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </button>
+            <button class="action-icon" onclick="excluirItem('sobrando', ${item.id})" title="Excluir">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFaltando() {
+      const container = document.getElementById('listaFaltando');
+      if (state.faltando.length === 0) {
+        container.innerHTML = `<div class="empty-state">Nenhuma medida faltando no momento.<br>Toque em <strong>+ Adicionar</strong> para registrar falta na grade.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.faltando.map(item => `
+        <div class="stock-card-red">
+          <div class="stock-main">
+            <span class="stock-medida">${escapeHtml(item.medida)}</span>
+            <span class="stock-pill-red">Faltam ${item.qtd}</span>
+          </div>
+          <div class="card-actions">
+            <button class="action-icon" onclick="editarItem('faltando', ${item.id})" title="Editar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </button>
+            <button class="action-icon" onclick="excluirItem('faltando', ${item.id})" title="Excluir">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPainel() {
+      const diaObj = DIAS.find(d => d.id === state.diaAtivo) || DIAS[4];
+      document.getElementById('painelDiaNome').textContent = diaObj.curto;
+
+      const listaDia = state.producao[state.diaAtivo] || [];
+      const diaRaspado = listaDia.filter(i => i.concluido).reduce((a, b) => a + Number(b.qtd || 0), 0);
+      const diaTotal = listaDia.reduce((a, b) => a + Number(b.qtd || 0), 0);
+
+      let semanaRaspado = 0;
+      let semanaTotal = 0;
+      const totaisPorDia = {};
+
+      DIAS.forEach(d => {
+        const itens = state.producao[d.id] || [];
+        const r = itens.filter(i => i.concluido).reduce((a, b) => a + Number(b.qtd || 0), 0);
+        const t = itens.reduce((a, b) => a + Number(b.qtd || 0), 0);
+        semanaRaspado += r;
+        semanaTotal += t;
+        totaisPorDia[d.id] = r;
+      });
+
+      const mesTotal = semanaRaspado + Number(state.historicoAcumulado?.mesBase || 0);
+      const anoTotal = semanaRaspado + Number(state.historicoAcumulado?.anoBase || 0);
+
+      document.getElementById('painelDiaVal').textContent = diaRaspado;
+      document.getElementById('painelDiaMeta').textContent = `de ${diaTotal} programados`;
+      document.getElementById('painelSemanaVal').textContent = semanaRaspado;
+      document.getElementById('painelSemanaMeta').textContent = `de ${semanaTotal} programados`;
+      document.getElementById('painelMesVal').textContent = mesTotal;
+      document.getElementById('painelAnoVal').textContent = anoTotal;
+
+      const maxVal = Math.max(10, ...Object.values(totaisPorDia));
+      document.getElementById('weekChart').innerHTML = DIAS.map(d => {
+        const val = totaisPorDia[d.id] || 0;
+        const pct = Math.round((val / maxVal) * 100);
+        return `
+          <div class="bar-col">
+            <span class="bar-val">${val}</span>
+            <div class="bar-track">
+              <div class="bar-fill ${d.id === state.diaAtivo ? 'today' : ''}" style="height: ${pct}%"></div>
+            </div>
+            <span class="bar-day">${d.curto}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderBadgesNav() {
+      const totalSob = state.sobrando.reduce((a, b) => a + Number(b.qtd || 0), 0);
+      const totalFal = state.faltando.reduce((a, b) => a + Number(b.qtd || 0), 0);
+      document.getElementById('badgeNavSobrando').textContent = totalSob;
+      document.getElementById('badgeNavFaltando').textContent = totalFal;
+    }
+
+    function renderTudo() {
+      renderDias();
+      renderProducao();
+      renderSobrando();
+      renderFaltando();
+      renderPainel();
+      renderBadgesNav();
+    }
+
+    function alternarConcluido(id) {
+      const lista = state.producao[state.diaAtivo] || [];
+      const item = lista.find(i => i.id === id);
+      if (item) {
+        item.concluido = !item.concluido;
+        salvarDados();
+        renderTudo();
+      }
+    }
+
+    function resetarDiaAtual() {
+      const lista = state.producao[state.diaAtivo] || [];
+      lista.forEach(i => i.concluido = false);
+      salvarDados();
+      renderTudo();
+    }
+
+    function abrirModal(tipo) {
+      modalTipo = tipo;
+      editandoId = null;
+
+      document.getElementById('inputMedida').value = '';
+      document.getElementById('inputQtd').value = '';
+      document.getElementById('inputMaquinaParada').checked = false;
+      document.getElementById('liveStockAlert').innerHTML = '';
+
+      const titulos = {
+        producao: 'Adicionar na Produção do Dia',
+        sobrando: 'Adicionar Pneu Sobrando (Verde)',
+        faltando: 'Adicionar Pneu Faltando (Vermelho)'
       };
+
+      const labels = {
+        producao: 'Quantidade para raspar',
+        sobrando: 'Quantidade sobrando',
+        faltando: 'Quantidade faltando'
+      };
+
+      document.getElementById('modalTitle').textContent = titulos[tipo];
+      document.getElementById('labelQtd').textContent = labels[tipo];
+      document.getElementById('groupMaquinaParada').style.display = tipo === 'producao' ? 'block' : 'none';
+
+      const btn = document.getElementById('btnSalvarModal');
+      btn.className = 'btn-primary' + (tipo === 'sobrando' ? ' btn-green' : tipo === 'faltando' ? ' btn-red' : '');
+
+      document.getElementById('modalBackdrop').classList.add('open');
+      setTimeout(() => document.getElementById('inputMedida').focus(), 80);
     }
 
-    function renderDays() {
-      const strip = document.getElementById('daysStrip');
-      strip.innerHTML = '';
-      DAYS.forEach((day) => {
-        const dObj = state.days[day.key];
-        const hasChecked = (dObj.items || []).some((it) => it.checked);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'day-btn' + (state.selectedDay === day.key ? ' active' : '');
-        btn.innerHTML = `
-          <span>${day.short}</span>
-          <span class="day-dot ${hasChecked ? 'has-done' : ''}"></span>
-        `;
-        btn.addEventListener('click', () => {
-          state.selectedDay = day.key;
-          saveState();
-          renderAll();
-        });
-        strip.appendChild(btn);
-      });
+    function editarItem(tipo, id) {
+      modalTipo = tipo;
+      editandoId = id;
+
+      const lista = tipo === 'producao' ? state.producao[state.diaAtivo] : state[tipo];
+      const item = lista.find(i => i.id === id);
+      if (!item) return;
+
+      abrirModal(tipo);
+      editandoId = id;
+      document.getElementById('modalTitle').textContent = 'Editar Medida';
+      document.getElementById('inputMedida').value = item.medida;
+      document.getElementById('inputQtd').value = item.qtd;
+      if (tipo === 'producao') {
+        document.getElementById('inputMaquinaParada').checked = !!item.maquinaParada;
+      }
+      verificarEstoqueAoDigitar();
     }
 
-    function renderTabs() {
-      document.querySelectorAll('.nav-tab').forEach((tabBtn) => {
-        tabBtn.classList.toggle('active', tabBtn.dataset.tab === state.activeTab);
-      });
-    }
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function renderItemCard(item, index) {
-      const qty = Number(item.qty) || 0;
-      const miss = Number(item.missing) || 0;
-      const left = Number(item.leftover) || 0;
-
-      let statusBadge = '<span class="badge badge-pending">Pendente</span>';
-      if (item.checked) {
-        statusBadge = '<span class="badge badge-done">Raspado</span>';
-      } else if (miss > 0) {
-        statusBadge = `<span class="badge badge-missing">Faltam: ${miss}</span>`;
-      } else if (left > 0) {
-        statusBadge = `<span class="badge badge-leftover">Sobram: ${left}</span>`;
+    function verificarEstoqueAoDigitar() {
+      const alertBox = document.getElementById('liveStockAlert');
+      if (modalTipo !== 'producao') {
+        alertBox.innerHTML = '';
+        return;
       }
 
-      const noteHtml = item.note
-        ? `<span class="badge badge-pending">${escapeHtml(item.note)}</span>`
-        : '';
+      const medidaDigitada = document.getElementById('inputMedida').value;
+      if (!medidaDigitada.trim()) {
+        alertBox.innerHTML = '';
+        return;
+      }
 
-      const card = document.createElement('div');
-      card.className = 'item-card';
-      card.innerHTML = `
-        <div class="item-left">
-          <div class="item-index">${index + 1}</div>
-          <button type="button" class="check-btn ${item.checked ? 'checked' : ''}" aria-label="Marcar como raspado">
-            ${item.checked ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
-          </button>
-          <div class="item-info">
-            <div class="item-title">
-              <span>${escapeHtml(item.code)}</span>
-              <span>·</span>
-              <span>${qty}</span>
-            </div>
-            <div class="item-meta">
-              ${statusBadge}
-              ${noteHtml}
-            </div>
-          </div>
-        </div>
-        <div class="item-actions">
-          <button type="button" class="icon-btn edit" title="Editar" aria-label="Editar item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 20h9"></path>
-              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
-            </svg>
-          </button>
-          <button type="button" class="icon-btn delete" title="Excluir" aria-label="Excluir item">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-      `;
+      const sob = buscarSobrando(medidaDigitada);
+      const fal = buscarFaltando(medidaDigitada);
+      let html = '';
 
-      card.querySelector('.check-btn').addEventListener('click', () => {
-        item.checked = !item.checked;
-        saveState();
-        renderAll();
-      });
-
-      card.querySelector('.edit').addEventListener('click', () => {
-        openModal(item.id);
-      });
-
-      card.querySelector('.delete').addEventListener('click', () => {
-        const dObj = currentDayObj();
-        dObj.items = dObj.items.filter((it) => it.id !== item.id);
-        saveState();
-        renderAll();
-      });
-
-      return card;
+      if (sob > 0) {
+        html += `<div class="badge-sobrando">Atenção: já tem ${sob} (${normalizar(medidaDigitada)}) sobrando no estoque!</div>`;
+      }
+      if (fal > 0) {
+        html += `<div class="badge-faltando">Atenção: está faltando ${fal} (${normalizar(medidaDigitada)}) na grade!</div>`;
+      }
+      alertBox.innerHTML = html;
     }
 
-    function renderMainContent() {
-      const main = document.getElementById('mainContent');
-      const dObj = currentDayObj();
-      const dayMeta = currentDayMeta();
-      const stats = computeStats(dObj);
-      const items = dObj.items || [];
+    function salvarModal() {
+      const medida = document.getElementById('inputMedida').value.trim();
+      const qtd = parseInt(document.getElementById('inputQtd').value, 10);
 
-      main.innerHTML = '';
+      if (!medida || isNaN(qtd) || qtd <= 0) {
+        alert('Informe a medida e uma quantidade válida.');
+        return;
+      }
 
-      if (state.activeTab === 'producao') {
-        const secHeader = document.createElement('div');
-        secHeader.className = 'section-header';
-        secHeader.innerHTML = `
-          <h2>Produção na ${dayMeta.full}</h2>
-          <button type="button" class="btn-add" id="btnOpenAdd">+ Adicionar</button>
-        `;
-        main.appendChild(secHeader);
-
-        const grid = document.createElement('div');
-        grid.className = 'summary-grid';
-        grid.innerHTML = `
-          <div class="stat-card">
-            <span class="stat-label">Falta raspar</span>
-            <span class="stat-value val-amber">${stats.faltaRaspar}</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Já raspei</span>
-            <span class="stat-value val-green">${stats.jaRaspei}</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Faltando</span>
-            <span class="stat-value val-red">${stats.faltando}</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Máquinas paradas</span>
-            <span class="stat-value val-neutral">${stats.maquinasParadas}</span>
-          </div>
-        `;
-        main.appendChild(grid);
-
-        const list = document.createElement('div');
-        list.className = 'items-list';
-        if (items.length === 0) {
-          list.innerHTML = '<div class="empty-state">Nenhum item cadastrado para este dia. Toque em <strong>+ Adicionar</strong> para incluir.</div>';
-        } else {
-          items.forEach((item, idx) => list.appendChild(renderItemCard(item, idx)));
-        }
-        main.appendChild(list);
-
-        document.getElementById('btnOpenAdd').addEventListener('click', () => openModal(null));
-      } else if (state.activeTab === 'sobrando') {
-        const sobrandoItems = items.filter((it) => (Number(it.leftover) || 0) > 0);
-        main.innerHTML = `
-          <div class="section-header">
-            <h2>Sobrando — ${dayMeta.full}</h2>
-            <button type="button" class="btn-add" id="btnAddLeftover">+ Adicionar</button>
-          </div>
-          <div class="panel-card">
-            <p>Itens marcados com quantidade sobrando neste dia ficam salvos automaticamente.</p>
-          </div>
-        `;
-        const list = document.createElement('div');
-        list.className = 'items-list';
-        if (sobrandoItems.length === 0) {
-          list.innerHTML = '<div class="empty-state">Nenhuma sobra registrada em ' + dayMeta.full + '.</div>';
-        } else {
-          sobrandoItems.forEach((item, idx) => list.appendChild(renderItemCard(item, idx)));
-        }
-        main.appendChild(list);
-        document.getElementById('btnAddLeftover').addEventListener('click', () => openModal(null, { leftover: 1 }));
-      } else if (state.activeTab === 'faltando') {
-        const faltandoItems = items.filter((it) => (Number(it.missing) || 0) > 0);
-        main.innerHTML = `
-          <div class="section-header">
-            <h2>Faltando — ${dayMeta.full}</h2>
-            <button type="button" class="btn-add" id="btnAddMissing">+ Adicionar</button>
-          </div>
-          <div class="panel-card">
-            <div class="field-row">
-              <label for="inputStoppedMachines">Máquinas paradas</label>
-              <input type="number" id="inputStoppedMachines" class="small-num" min="0" value="${stats.maquinasParadas}" />
-            </div>
-          </div>
-        `;
-        const list = document.createElement('div');
-        list.className = 'items-list';
-        if (faltandoItems.length === 0) {
-          list.innerHTML = '<div class="empty-state">Nenhuma pendência de falta registrada em ' + dayMeta.full + '.</div>';
-        } else {
-          faltandoItems.forEach((item, idx) => list.appendChild(renderItemCard(item, idx)));
-        }
-        main.appendChild(list);
-
-        document.getElementById('inputStoppedMachines').addEventListener('input', (e) => {
-          dObj.stoppedMachines = Math.max(0, parseInt(e.target.value, 10) || 0);
-          saveState();
-          renderDays();
-        });
-        document.getElementById('btnAddMissing').addEventListener('click', () => openModal(null, { missing: 1 }));
-      } else if (state.activeTab === 'alerta') {
-        main.innerHTML = `
-          <div class="section-header">
-            <h2>Alerta — ${dayMeta.full}</h2>
-          </div>
-          <div class="panel-card">
-            <label for="alertTextarea">Observações importantes do dia</label>
-            <textarea id="alertTextarea" placeholder="Anote aqui avisos, trocas, máquinas ou alertas do dia...">${escapeHtml(dObj.alertNote)}</textarea>
-          </div>
-        `;
-        document.getElementById('alertTextarea').addEventListener('input', (e) => {
-          dObj.alertNote = e.target.value;
-          saveState();
-        });
-      } else if (state.activeTab === 'painel') {
-        const totalSemanaFalta = DAYS.reduce((acc, d) => acc + computeStats(state.days[d.key]).faltaRaspar, 0);
-        const totalSemanaRaspe = DAYS.reduce((acc, d) => acc + computeStats(state.days[d.key]).jaRaspei, 0);
-
-        main.innerHTML = `
-          <div class="section-header">
-            <h2>Painel Semanal</h2>
-          </div>
-          <div class="summary-grid">
-            <div class="stat-card">
-              <span class="stat-label">Falta na semana</span>
-              <span class="stat-value val-amber">${totalSemanaFalta}</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-label">Raspado na semana</span>
-              <span class="stat-value val-green">${totalSemanaRaspe}</span>
-            </div>
-          </div>
-          <div class="panel-card">
-            <h3>Armazenamento e Backup</h3>
-            <p>Seus dados ficam gravados neste navegador via <strong>localStorage</strong>. Ao atualizar a página ou abrir pelo atalho, tudo permanece salvo.</p>
-            <div class="btn-row">
-              <button type="button" class="btn-secondary" id="btnExportJson">Copiar backup</button>
-              <button type="button" class="btn-danger-outline" id="btnResetAll">Resetar semana padrão</button>
-            </div>
-            <p id="painelFeedback" style="color:#6ee7b7;"></p>
-          </div>
-        `;
-
-        document.getElementById('btnExportJson').addEventListener('click', async () => {
-          const text = JSON.stringify(state, null, 2);
-          const fb = document.getElementById('painelFeedback');
-          try {
-            await navigator.clipboard.writeText(text);
-            fb.textContent = 'Backup copiado para a área de transferência.';
-          } catch (err) {
-            fb.textContent = 'Backup pronto: ' + text.slice(0, 60) + '...';
+      if (modalTipo === 'producao') {
+        const maquinaParada = document.getElementById('inputMaquinaParada').checked;
+        const lista = state.producao[state.diaAtivo];
+        if (editandoId) {
+          const item = lista.find(i => i.id === editandoId);
+          if (item) {
+            item.medida = medida;
+            item.qtd = qtd;
+            item.maquinaParada = maquinaParada;
           }
-        });
-
-        document.getElementById('btnResetAll').addEventListener('click', () => {
-          state = createInitialState();
-          saveState();
-          renderAll();
-        });
-      }
-    }
-
-    function openModal(itemId, preset = {}) {
-      editingItemId = itemId;
-      const dObj = currentDayObj();
-      const modal = document.getElementById('itemModal');
-      const titleEl = document.getElementById('modalTitle');
-
-      if (itemId) {
-        const found = (dObj.items || []).find((it) => it.id === itemId);
-        if (!found) return;
-        titleEl.textContent = 'Editar Item';
-        document.getElementById('inputCode').value = found.code || '';
-        document.getElementById('inputQty').value = found.qty ?? 0;
-        document.getElementById('inputMissing').value = found.missing ?? 0;
-        document.getElementById('inputLeftover').value = found.leftover ?? 0;
-        document.getElementById('inputChecked').value = found.checked ? 'true' : 'false';
-        document.getElementById('inputNote').value = found.note || '';
-      } else {
-        titleEl.textContent = 'Novo Item';
-        document.getElementById('inputCode').value = preset.code || '';
-        document.getElementById('inputQty').value = preset.qty ?? 25;
-        document.getElementById('inputMissing').value = preset.missing ?? 0;
-        document.getElementById('inputLeftover').value = preset.leftover ?? 0;
-        document.getElementById('inputChecked').value = 'false';
-        document.getElementById('inputNote').value = preset.note || '';
-      }
-
-      modal.classList.add('open');
-      document.getElementById('inputCode').focus();
-    }
-
-    function closeModal() {
-      document.getElementById('itemModal').classList.remove('open');
-      editingItemId = null;
-    }
-
-    document.getElementById('btnCancelModal').addEventListener('click', closeModal);
-    document.getElementById('itemModal').addEventListener('click', (e) => {
-      if (e.target.id === 'itemModal') closeModal();
-    });
-
-    document.getElementById('btnSaveModal').addEventListener('click', () => {
-      const dObj = currentDayObj();
-      const code = document.getElementById('inputCode').value.trim() || 'ITEM';
-      const qty = Math.max(0, parseInt(document.getElementById('inputQty').value, 10) || 0);
-      const missing = Math.max(0, parseInt(document.getElementById('inputMissing').value, 10) || 0);
-      const leftover = Math.max(0, parseInt(document.getElementById('inputLeftover').value, 10) || 0);
-      const checked = document.getElementById('inputChecked').value === 'true';
-      const note = document.getElementById('inputNote').value.trim();
-
-      if (editingItemId) {
-        const target = (dObj.items || []).find((it) => it.id === editingItemId);
-        if (target) {
-          target.code = code;
-          target.qty = qty;
-          target.missing = missing;
-          target.leftover = leftover;
-          target.checked = checked;
-          target.note = note;
+        } else {
+          lista.push({ id: Date.now(), medida, qtd, concluido: false, maquinaParada });
         }
       } else {
-        dObj.items.push({
-          id: 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-          code,
-          qty,
-          missing,
-          leftover,
-          checked,
-          note
-        });
+        const lista = state[modalTipo];
+        if (editandoId) {
+          const item = lista.find(i => i.id === editandoId);
+          if (item) {
+            item.medida = medida;
+            item.qtd = qtd;
+          }
+        } else {
+          lista.push({ id: Date.now(), medida, qtd });
+        }
       }
 
-      saveState();
-      closeModal();
-      renderAll();
-    });
-
-    document.getElementById('btnResetDay').addEventListener('click', () => {
-      const dObj = currentDayObj();
-      (dObj.items || []).forEach((it) => {
-        it.checked = false;
-      });
-      saveState();
-      renderAll();
-    });
-
-    document.querySelectorAll('.nav-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.activeTab = btn.dataset.tab;
-        saveState();
-        renderAll();
-      });
-    });
-
-    function renderAll() {
-      renderDays();
-      renderTabs();
-      renderMainContent();
+      salvarDados();
+      fecharModal();
+      renderTudo();
     }
 
-    renderAll();
+    function excluirItem(tipo, id) {
+      if (tipo === 'producao') {
+        state.producao[state.diaAtivo] = state.producao[state.diaAtivo].filter(i => i.id !== id);
+      } else {
+        state[tipo] = state[tipo].filter(i => i.id !== id);
+      }
+      salvarDados();
+      renderTudo();
+    }
+
+    function fecharModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function fecharModalSeFora(e) {
+      if (e.target.id === 'modalBackdrop') fecharModal();
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    renderTudo();
   </script>
 </body>
 </html>
