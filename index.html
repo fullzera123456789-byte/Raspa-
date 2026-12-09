@@ -4,20 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#171528" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Controle da Raspa" />
   <title>Controle da Raspa</title>
   <style>
     :root {
       --bg-app: #0d0c14;
-      --bg-header: #171528;
       --bg-card: #161522;
       --bg-card-elevated: #1d1b2e;
       --border-subtle: rgba(255, 255, 255, 0.08);
       --accent-purple: #5b52f6;
-      --accent-purple-soft: rgba(91, 82, 246, 0.18);
+      --accent-purple-soft: rgba(91, 82, 246, 0.16);
       --green: #22c55e;
       --green-soft: rgba(34, 197, 94, 0.16);
       --green-border: rgba(34, 197, 94, 0.45);
@@ -45,9 +40,8 @@
       padding-bottom: 84px;
     }
 
-    /* Cabeçalho */
-    header {
-      background-color: var(--bg-header);
+    .header {
+      background: linear-gradient(180deg, #1b1830 0%, #141222 100%);
       padding: 16px 16px 14px;
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
@@ -55,20 +49,14 @@
       z-index: 20;
     }
 
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .brand {
+    .header-top {
       display: flex;
       align-items: center;
       gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .brand-icon {
+    .app-icon {
       width: 38px;
       height: 38px;
       border-radius: 12px;
@@ -78,6 +66,7 @@
       align-items: center;
       justify-content: center;
       color: #818cf8;
+      flex-shrink: 0;
     }
 
     .brand h1 {
@@ -94,27 +83,9 @@
 
     .brand p span {
       color: var(--green);
-      font-weight: 600;
+      font-weight: 500;
     }
 
-    .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .icon-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Seletor de Dias */
     .days-bar {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -131,19 +102,16 @@
       font-weight: 600;
       text-align: center;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .day-pill.active {
       background: var(--accent-purple);
       border-color: var(--accent-purple);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(91, 82, 246, 0.35);
     }
 
-    /* Conteúdo Principal */
-    main {
-      padding: 18px 16px;
+    .container {
+      padding: 16px;
       max-width: 600px;
       margin: 0 auto;
     }
@@ -168,62 +136,41 @@
       font-weight: 700;
     }
 
-    .btn-primary {
+    .btn-add {
       background: var(--accent-purple);
       color: #fff;
       border: none;
-      border-radius: 11px;
-      padding: 9px 14px;
+      border-radius: 10px;
+      padding: 8px 14px;
       font-size: 13px;
       font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(91, 82, 246, 0.3);
     }
 
-    .btn-green {
-      background: var(--green);
-      color: #052e16;
-      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
-    }
-
-    .btn-red {
-      background: var(--red);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.97);
-    }
-
-    /* Cards de Resumo (2x2) */
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .stat-card {
+    .summary-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 14px;
     }
 
-    .stat-label {
+    .summary-label {
       font-size: 12px;
       color: var(--text-secondary);
       margin-bottom: 6px;
     }
 
-    .stat-value {
-      font-size: 24px;
+    .summary-value {
+      font-size: 26px;
       font-weight: 800;
-      line-height: 1.1;
+      line-height: 1;
     }
 
     .val-amber { color: var(--amber); }
@@ -231,8 +178,7 @@
     .val-red { color: var(--red); }
     .val-white { color: var(--text-primary); }
 
-    /* Lista de Itens */
-    .item-list {
+    .prod-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -242,38 +188,25 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      transition: border-color 0.2s;
     }
 
     .prod-card.done {
-      border-color: rgba(34, 197, 94, 0.35);
-      background: linear-gradient(90deg, rgba(34, 197, 94, 0.06) 0%, var(--bg-card) 100%);
+      background: linear-gradient(90deg, rgba(34, 197, 94, 0.14) 0%, rgba(22, 21, 34, 0.95) 100%);
+      border-color: var(--green-border);
     }
 
-    .prod-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      min-width: 0;
+    .prod-card.parada {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.08) 0%, rgba(22, 21, 34, 0.95) 100%);
     }
 
-    .index-num {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-      width: 14px;
-      text-align: center;
-    }
-
-    .check-box {
-      width: 26px;
-      height: 26px;
+    .check-btn {
+      width: 24px;
+      height: 24px;
       border-radius: 7px;
       border: 2px solid #475569;
       background: transparent;
@@ -283,18 +216,19 @@
       cursor: pointer;
       flex-shrink: 0;
       color: transparent;
-      transition: all 0.15s;
+      font-size: 13px;
+      font-weight: 800;
     }
 
-    .prod-card.done .check-box {
+    .prod-card.done .check-btn {
       background: var(--green);
       border-color: var(--green);
       color: #052e16;
     }
 
     .prod-info {
-      min-width: 0;
       flex: 1;
+      min-width: 0;
     }
 
     .prod-title-row {
@@ -310,107 +244,74 @@
       color: var(--text-primary);
     }
 
+    .badge-mini {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .badge-mini.sobrando {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .badge-mini.faltando {
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .badge-mini.parada {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .prod-qtd {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
     .prod-sub {
       font-size: 12px;
       color: var(--text-secondary);
       margin-top: 3px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    /* Pílulas numéricas compactas em Verde e Vermelho */
-    .badge-sobrando {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--green);
-      color: #052e16;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-      min-width: 26px;
-    }
-
-    .badge-faltando {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--red);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-      min-width: 26px;
-    }
-
-    .badge-maquina {
-      display: inline-flex;
-      align-items: center;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      color: var(--amber);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 1px 7px;
-      border-radius: 6px;
     }
 
     .card-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
+      gap: 8px;
     }
 
-    .action-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      border: none;
-      background: rgba(255, 255, 255, 0.04);
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.03);
       color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
     }
 
-    .action-icon:active {
-      background: rgba(255, 255, 255, 0.1);
-    }
-
-    /* Cards das Abas Sobrando (Verde) e Faltando (Vermelho) */
-    .stock-card-green {
-      background: linear-gradient(90deg, var(--green-soft) 0%, var(--bg-card) 100%);
-      border: 1px solid var(--green-border);
+    .stock-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 13px 14px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    .stock-card-red {
-      background: linear-gradient(90deg, var(--red-soft) 0%, var(--bg-card) 100%);
-      border: 1px solid var(--red-border);
-      border-radius: 14px;
-      padding: 13px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .stock-main {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
     }
 
     .stock-medida {
@@ -424,10 +325,8 @@
       color: #052e16;
       font-size: 13px;
       font-weight: 800;
-      padding: 3px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      min-width: 30px;
-      text-align: center;
     }
 
     .stock-pill-red {
@@ -435,21 +334,40 @@
       color: #fff;
       font-size: 13px;
       font-weight: 800;
-      padding: 3px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
-      min-width: 30px;
-      text-align: center;
     }
 
-    /* Painel Estatísticas */
+    .alert-number-red {
+      color: var(--red);
+      font-size: 18px;
+      font-weight: 800;
+      padding-right: 4px;
+    }
+
+    .alert-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
     .panel-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
-    .panel-card {
+    .panel-box {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
@@ -477,94 +395,45 @@
       margin-top: 4px;
     }
 
-    .chart-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .chart-title {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 14px;
-      color: var(--text-primary);
-    }
-
-    .bars-row {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 8px;
-      align-items: end;
-      height: 130px;
-      padding-top: 10px;
-    }
-
-    .bar-col {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
-    .bar-val {
-      font-size: 11px;
-      color: var(--text-secondary);
-      font-weight: 700;
-    }
-
-    .bar-track {
-      width: 100%;
-      max-width: 28px;
-      height: 82px;
+    .btn-outline {
       background: rgba(255, 255, 255, 0.04);
-      border-radius: 8px;
-      display: flex;
-      align-items: flex-end;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      width: 100%;
-      background: var(--accent-purple);
-      border-radius: 8px;
-      transition: height 0.3s ease;
-    }
-
-    .bar-fill.today {
-      background: var(--green);
-    }
-
-    .bar-day {
-      font-size: 11px;
-      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
       font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 8px;
     }
 
-    /* Estado Vazio */
+    .btn-danger {
+      background: var(--red-soft);
+      border: 1px solid var(--red-border);
+      color: var(--red);
+    }
+
     .empty-state {
       text-align: center;
-      padding: 28px 16px;
+      padding: 36px 20px;
+      color: var(--text-muted);
+      font-size: 14px;
       background: var(--bg-card);
       border: 1px dashed var(--border-subtle);
       border-radius: 14px;
-      color: var(--text-secondary);
-      font-size: 13px;
     }
 
-    /* Navegação Inferior */
-    nav.bottom-nav {
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--bg-header);
+      background: #13111f;
       border-top: 1px solid var(--border-subtle);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px 10px;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 4px 12px;
       z-index: 30;
     }
 
@@ -574,47 +443,65 @@
       color: var(--text-secondary);
       font-size: 12px;
       font-weight: 600;
-      padding: 6px 4px;
-      border-radius: 10px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       gap: 4px;
+      padding: 6px 8px;
+      border-radius: 10px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .nav-item.active {
-      color: #a5b4fc;
-      background: var(--accent-purple-soft);
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
     }
 
-    .nav-item.active[data-tab="sobrando"] {
-      color: var(--green);
-      background: var(--green-soft);
-    }
-
-    .nav-item.active[data-tab="faltando"] {
-      color: var(--red);
-      background: var(--red-soft);
-    }
+    .nav-item.active[data-tab="producao"] { color: #818cf8; }
+    .nav-item.active[data-tab="sobrando"] { color: var(--green); }
+    .nav-item.active[data-tab="faltando"] { color: var(--red); }
+    .nav-item.active[data-tab="alertas"] { color: var(--red); }
 
     .nav-badge {
       font-size: 10px;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 999px;
       font-weight: 800;
     }
 
-    /* Modal */
+    .nav-badge.green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .nav-badge.red {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .alert-exclamation {
+      background: var(--red);
+      color: #fff;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.72);
       display: none;
-      align-items: flex-end;
+      align-items: center;
       justify-content: center;
+      padding: 16px;
       z-index: 50;
-      padding: 12px;
     }
 
     .modal-backdrop.open {
@@ -624,74 +511,106 @@
     .modal-box {
       background: var(--bg-card-elevated);
       border: 1px solid var(--border-subtle);
-      border-radius: 18px;
+      border-radius: 16px;
       width: 100%;
-      max-width: 480px;
-      padding: 18px;
-      animation: slideUp 0.18s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+      max-width: 400px;
+      padding: 20px;
     }
 
     .modal-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 700;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .form-group {
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .form-group label {
       display: block;
       font-size: 12px;
       color: var(--text-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       font-weight: 600;
     }
 
-    .form-input {
+    .form-group input[type="text"],
+    .form-group input[type="number"] {
       width: 100%;
       background: var(--bg-app);
       border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
       border-radius: 10px;
       padding: 11px 12px;
+      color: var(--text-primary);
       font-size: 15px;
       outline: none;
     }
 
-    .form-input:focus {
-      border-color: var(--accent-purple);
+    .live-stock-alert {
+      font-size: 12px;
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      display: none;
+      font-weight: 600;
     }
 
-    /* Aviso automático ao digitar medida na grade de produção */
-    .live-stock-alert {
-      margin-top: 8px;
+    .live-stock-alert.sobrando {
+      display: block;
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid var(--green-border);
+    }
+
+    .live-stock-alert.faltando {
+      display: block;
+      background: var(--red-soft);
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+
+    .checkbox-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--amber);
     }
 
     .modal-footer {
       display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
+      gap: 10px;
+      margin-top: 18px;
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      border: none;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 13px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      flex: 1;
+      background: var(--accent-purple);
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -699,124 +618,619 @@
 </head>
 <body>
 
-  <header>
-    <div class="top-bar">
+  <header class="header">
+    <div class="header-top">
+      <div class="app-icon">CR</div>
       <div class="brand">
-        <div class="brand-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="9"></circle>
-            <circle cx="12" cy="12" r="4"></circle>
-          </svg>
-        </div>
-        <div>
-          <h1>Controle da Raspa</h1>
-          <p>Semana de segunda a domingo · <span id="saveStatus">salvo automaticamente</span></p>
-        </div>
+        <h1>Controle da Raspa</h1>
+        <p>Semana de segunda a domingo <span>salvo automaticamente</span></p>
       </div>
-      <button class="icon-btn" onclick="resetarDiaAtual()" title="Reiniciar marcações do dia">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-          <path d="M3 3v5h5"></path>
-        </svg>
-      </button>
     </div>
-
     <div class="days-bar" id="daysBar"></div>
   </header>
 
-  <main>
-    <!-- ABA 1: PRODUÇÃO -->
+  <main class="container">
+
     <section id="view-producao" class="view active">
       <div class="section-header">
-        <h2 class="section-title" id="prodDayTitle">Produção na Sexta</h2>
-        <button class="btn-primary" onclick="abrirModal('producao')">+ Adicionar</button>
+        <h2 class="section-title" id="prodDayTitle">Produção na Segunda</h2>
+        <button class="btn-add" type="button" onclick="abrirModal('producao')">+ Adicionar</button>
       </div>
 
       <div class="summary-grid">
-        <div class="stat-card">
-          <div class="stat-label">Falta raspar</div>
-          <div class="stat-value val-amber" id="statFaltaRaspar">0</div>
+        <div class="summary-card">
+          <div class="summary-label">Falta raspar</div>
+          <div class="summary-value val-amber" id="statFaltaRaspar">0</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Já raspei</div>
-          <div class="stat-value val-green" id="statJaRaspei">0</div>
+        <div class="summary-card">
+          <div class="summary-label">Já raspei</div>
+          <div class="summary-value val-green" id="statJaRaspei">0</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Faltando</div>
-          <div class="stat-value val-red" id="statFaltando">0</div>
+        <div class="summary-card">
+          <div class="summary-label">Faltando</div>
+          <div class="summary-value val-red" id="statFaltando">0</div>
         </div>
-        <div class="stat-card">
-          <div class="stat-label">Máquinas paradas</div>
-          <div class="stat-value val-white" id="statMaquinas">0</div>
+        <div class="summary-card">
+          <div class="summary-label">Máquinas paradas</div>
+          <div class="summary-value val-white" id="statMaquinas">0</div>
         </div>
       </div>
 
-      <div class="item-list" id="listaProducao"></div>
+      <div class="prod-list" id="prodList"></div>
     </section>
 
-    <!-- ABA 2: SOBRANDO (VERDE) -->
     <section id="view-sobrando" class="view">
       <div class="section-header">
-        <h2 class="section-title" style="color: var(--green);">Sobrando</h2>
-        <button class="btn-primary btn-green" onclick="abrirModal('sobrando')">+ Adicionar</button>
+        <h2 class="section-title">Pneus Sobrando</h2>
+        <button class="btn-add" type="button" onclick="abrirModal('sobrando')">+ Adicionar</button>
       </div>
-      <div class="item-list" id="listaSobrando"></div>
+      <div class="prod-list" id="sobrandoList"></div>
     </section>
 
-    <!-- ABA 3: FALTANDO (VERMELHO) -->
     <section id="view-faltando" class="view">
       <div class="section-header">
-        <h2 class="section-title" style="color: var(--red);">Faltando</h2>
-        <button class="btn-primary btn-red" onclick="abrirModal('faltando')">+ Adicionar</button>
+        <h2 class="section-title">Pneus Faltando</h2>
+        <button class="btn-add" type="button" onclick="abrirModal('faltando')">+ Adicionar</button>
       </div>
-      <div class="item-list" id="listaFaltando"></div>
+      <div class="prod-list" id="faltandoList"></div>
     </section>
 
-    <!-- ABA 4: PAINEL (ESTATÍSTICAS) -->
+    <section id="view-alertas" class="view">
+      <div class="section-header">
+        <h2 class="section-title">Alertas</h2>
+      </div>
+      <p class="alert-desc" id="alertDesc"></p>
+      <div class="prod-list" id="alertasList"></div>
+    </section>
+
     <section id="view-painel" class="view">
       <div class="section-header">
-        <h2 class="section-title">Painel</h2>
+        <h2 class="section-title">Painel de Produção</h2>
       </div>
 
       <div class="panel-grid">
-        <div class="panel-card">
-          <div class="panel-period">Hoje (<span id="painelDiaNome">Sex</span>)</div>
-          <div class="panel-big" id="painelDiaVal">0</div>
-          <div class="panel-sub" id="painelDiaMeta">de 0 na grade</div>
+        <div class="panel-box">
+          <div class="panel-period">Hoje</div>
+          <div class="panel-big" id="painelHoje">0</div>
+          <div class="panel-sub" id="painelHojeSub">de 0 pneus</div>
         </div>
-        <div class="panel-card">
+        <div class="panel-box">
           <div class="panel-period">Semana</div>
-          <div class="panel-big" id="painelSemanaVal">0</div>
-          <div class="panel-sub" id="painelSemanaMeta">de 0 na grade</div>
+          <div class="panel-big" id="painelSemana">0</div>
+          <div class="panel-sub" id="painelSemanaSub">de 0 pneus</div>
         </div>
-        <div class="panel-card">
+        <div class="panel-box">
           <div class="panel-period">Mês</div>
-          <div class="panel-big" id="painelMesVal">0</div>
-          <div class="panel-sub">medidas raspadas</div>
+          <div class="panel-big" id="painelMes">0</div>
+          <div class="panel-sub">pneus raspados</div>
         </div>
-        <div class="panel-card">
+        <div class="panel-box">
           <div class="panel-period">Ano</div>
-          <div class="panel-big" id="painelAnoVal">0</div>
-          <div class="panel-sub">medidas raspadas</div>
+          <div class="panel-big" id="painelAno">0</div>
+          <div class="panel-sub">pneus raspados</div>
         </div>
       </div>
 
-      <div class="chart-box">
-        <div class="chart-title">Raspagem por dia da semana</div>
-        <div class="bars-row" id="weekChart"></div>
+      <div class="panel-card">
+        <div class="panel-period">Ações da Semana e Histórico</div>
+        <button class="btn-outline" type="button" onclick="fecharSemana()">Fechar Semana (Arquivar no Mês/Ano e Limpar Dias)</button>
+        <button class="btn-outline btn-danger" type="button" onclick="zerarTudo()">Zerar Todos os Dados</button>
       </div>
     </section>
+
   </main>
 
-  <!-- NAVEGAÇÃO INFERIOR -->
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="producao" onclick="trocarAba('producao')">
-      <span>Produção</span>
+    <button class="nav-item active" type="button" data-tab="producao" onclick="trocarAba('producao')">
+      Produção
     </button>
-    <button class="nav-item" data-tab="sobrando" onclick="trocarAba('sobrando')">
-      <span>Sobrando <span class="nav-badge" id="badgeNavSobrando" style="background: var(--green-soft); color: var(--green);">0</span></span>
+    <button class="nav-item" type="button" data-tab="sobrando" onclick="trocarAba('sobrando')">
+      Sobrando <span class="nav-badge green" id="badgeSobrando">0</span>
     </button>
-    <button class="nav-item" data-tab="faltando" onclick="trocarAba('faltando')">
-      <span>Faltando <span class="nav-badge" id="badgeNavFaltando" style="background: var(--red-soft); color: var(--red);">0</span></span>
+    <button class="nav-item" type="button" data-tab="faltando" onclick="trocarAba('faltando')">
+      Faltando <span class="nav-badge red" id="badgeFaltando">0</span>
     </button>
-    <button class="n
+    <button class="nav-item" type="button" data-tab="alertas" onclick="trocarAba('alertas')">
+      Alertas <span class="alert-exclamation" id="badgeAlertas" style="display: none;">!</span>
+    </button>
+    <button class="nav-item" type="button" data-tab="painel" onclick="trocarAba('painel')">
+      Painel
+    </button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="fecharModalSeFora(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-title" id="modalTitle">Adicionar Item</div>
+      <div class="form-group">
+        <label for="inputMedida">Medida / Código</label>
+        <input type="text" id="inputMedida" placeholder="Ex: P1, DR, MP1, 295/80..." oninput="atualizarAvisoEstoqueModal()" />
+        <div class="live-stock-alert" id="liveStockAlert"></div>
+      </div>
+      <div class="form-group">
+        <label for="inputQtd">Quantidade</label>
+        <input type="number" id="inputQtd" min="1" placeholder="Ex: 4" />
+      </div>
+      <div class="form-group" id="groupMaquinaParada">
+        <label class="checkbox-row">
+          <input type="checkbox" id="inputMaquinaParada" />
+          <span>Máquina parada nesta medida</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" type="button" onclick="fecharModal()">Cancelar</button>
+        <button class="btn-primary" type="button" onclick="salvarItem()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var DIAS = [
+      { id: 'seg', curto: 'Seg', nome: 'Segunda' },
+      { id: 'ter', curto: 'Ter', nome: 'Terça' },
+      { id: 'qua', curto: 'Qua', nome: 'Quarta' },
+      { id: 'qui', curto: 'Qui', nome: 'Quinta' },
+      { id: 'sex', curto: 'Sex', nome: 'Sexta' },
+      { id: 'sab', curto: 'Sáb', nome: 'Sábado' },
+      { id: 'dom', curto: 'Dom', nome: 'Domingo' }
+    ];
+
+    var STORAGE_KEY = 'controle_raspa_dados_v2';
+
+    var dadosIniciais = {
+      diaAtivo: 'seg',
+      producao: { seg: [], ter: [], qua: [], qui: [], sex: [], sab: [], dom: [] },
+      sobrando: [],
+      faltando: [],
+      historicoAcumulado: { mesBase: 0, anoBase: 0 }
+    };
+
+    var state = carregarDados();
+    var modalTipo = 'producao';
+    var editandoId = null;
+
+    function carregarDados() {
+      try {
+        var salvo = localStorage.getItem(STORAGE_KEY);
+        if (salvo) {
+          var parsed = JSON.parse(salvo);
+          var prodLimpa = {};
+          for (var i = 0; i < DIAS.length; i++) {
+            var d = DIAS[i].id;
+            prodLimpa[d] = (parsed.producao && Array.isArray(parsed.producao[d])) ? parsed.producao[d] : [];
+          }
+          var diaValido = false;
+          for (var j = 0; j < DIAS.length; j++) {
+            if (DIAS[j].id === parsed.diaAtivo) diaValido = true;
+          }
+          return {
+            diaAtivo: diaValido ? parsed.diaAtivo : 'seg',
+            producao: prodLimpa,
+            sobrando: Array.isArray(parsed.sobrando) ? parsed.sobrando : [],
+            faltando: Array.isArray(parsed.faltando) ? parsed.faltando : [],
+            historicoAcumulado: {
+              mesBase: Number(parsed.historicoAcumulado && parsed.historicoAcumulado.mesBase) || 0,
+              anoBase: Number(parsed.historicoAcumulado && parsed.historicoAcumulado.anoBase) || 0
+            }
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(dadosIniciais));
+    }
+
+    function salvarDados() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function normalizarMedida(str) {
+      return String(str || '').trim().toUpperCase();
+    }
+
+    function escapeHtml(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function obterEstoquePorMedida(medida) {
+      var chave = normalizarMedida(medida);
+      if (!chave) return { sobrando: 0, faltando: 0 };
+
+      var sob = 0;
+      for (var i = 0; i < state.sobrando.length; i++) {
+        if (normalizarMedida(state.sobrando[i].medida) === chave) {
+          sob += (Number(state.sobrando[i].qtd) || 0);
+        }
+      }
+
+      var fal = 0;
+      for (var k = 0; k < state.faltando.length; k++) {
+        if (normalizarMedida(state.faltando[k].medida) === chave) {
+          fal += (Number(state.faltando[k].qtd) || 0);
+        }
+      }
+
+      return { sobrando: sob, faltando: fal };
+    }
+
+    function obterAlertasFaltandoForaDaGrade() {
+      var listaDia = state.producao[state.diaAtivo] || [];
+      var naGrade = {};
+      for (var i = 0; i < listaDia.length; i++) {
+        var m = normalizarMedida(listaDia[i].medida);
+        if (m) naGrade[m] = true;
+      }
+
+      var agrupados = {};
+      for (var k = 0; k < state.faltando.length; k++) {
+        var item = state.faltando[k];
+        var chave = normalizarMedida(item.medida);
+        if (!chave || naGrade[chave]) continue;
+        if (!agrupados[chave]) {
+          agrupados[chave] = { medida: String(item.medida || '').trim(), qtd: 0 };
+        }
+        agrupados[chave].qtd += (Number(item.qtd) || 0);
+      }
+
+      var resultado = [];
+      for (var prop in agrupados) {
+        if (agrupados[prop].qtd > 0) {
+          resultado.push(agrupados[prop]);
+        }
+      }
+      return resultado;
+    }
+
+    function renderDias() {
+      var bar = document.getElementById('daysBar');
+      var html = '';
+      for (var i = 0; i < DIAS.length; i++) {
+        var d = DIAS[i];
+        var active = (state.diaAtivo === d.id) ? 'active' : '';
+        html += '<button class="day-pill ' + active + '" type="button" onclick="selecionarDia(\'' + d.id + '\')">' + d.curto + '</button>';
+      }
+      bar.innerHTML = html;
+    }
+
+    function selecionarDia(diaId) {
+      state.diaAtivo = diaId;
+      salvarDados();
+      renderTudo();
+    }
+
+    function trocarAba(aba) {
+      var views = document.querySelectorAll('.view');
+      for (var i = 0; i < views.length; i++) {
+        views[i].classList.remove('active');
+      }
+      var alvo = document.getElementById('view-' + aba);
+      if (alvo) alvo.classList.add('active');
+
+      var navs = document.querySelectorAll('.nav-item');
+      for (var j = 0; j < navs.length; j++) {
+        if (navs[j].getAttribute('data-tab') === aba) {
+          navs[j].classList.add('active');
+        } else {
+          navs[j].classList.remove('active');
+        }
+      }
+    }
+
+    function renderProducao() {
+      var diaObj = DIAS[0];
+      for (var d = 0; d < DIAS.length; d++) {
+        if (DIAS[d].id === state.diaAtivo) diaObj = DIAS[d];
+      }
+      document.getElementById('prodDayTitle').textContent = 'Produção na ' + diaObj.nome;
+
+      var lista = state.producao[state.diaAtivo] || [];
+      var faltaRaspar = 0;
+      var jaRaspei = 0;
+      var faltandoDia = 0;
+      var maquinasParadas = 0;
+
+      for (var i = 0; i < lista.length; i++) {
+        var item = lista[i];
+        var qtd = Number(item.qtd) || 0;
+        if (item.raspado) jaRaspei += qtd;
+        else faltaRaspar += qtd;
+        if (item.maquinaParada) maquinasParadas += 1;
+        var est = obterEstoquePorMedida(item.medida);
+        faltandoDia += est.faltando;
+      }
+
+      document.getElementById('statFaltaRaspar').textContent = faltaRaspar;
+      document.getElementById('statJaRaspei').textContent = jaRaspei;
+      document.getElementById('statFaltando').textContent = faltandoDia;
+      document.getElementById('statMaquinas').textContent = maquinasParadas;
+
+      var container = document.getElementById('prodList');
+      if (lista.length === 0) {
+        container.innerHTML = '<div class="empty-state">Nenhum item cadastrado para ' + diaObj.nome + '.<br>Toque em <strong>+ Adicionar</strong> para começar.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var k = 0; k < lista.length; k++) {
+        var it = lista[k];
+        var estoque = obterEstoquePorMedida(it.medida);
+        var badges = '';
+        if (estoque.sobrando > 0) badges += '<span class="badge-mini sobrando">' + estoque.sobrando + '</span>';
+        if (estoque.faltando > 0) badges += '<span class="badge-mini faltando">' + estoque.faltando + '</span>';
+        if (it.maquinaParada) badges += '<span class="badge-mini parada">Parada</span>';
+
+        var cardClass = 'prod-card';
+        if (it.raspado) cardClass += ' done';
+        else if (it.maquinaParada) cardClass += ' parada';
+
+        html += '<div class="' + cardClass + '">' +
+          '<button class="check-btn" type="button" onclick="alternarRaspado(' + it.id + ')">' + (it.raspado ? '✓' : '') + '</button>' +
+          '<div class="prod-info">' +
+            '<div class="prod-title-row"><span class="prod-medida">' + escapeHtml(it.medida) + '</span>' + badges + '</div>' +
+            '<div class="prod-sub"><span>' + (it.raspado ? 'Raspado' : 'Pendente') + '</span></div>' +
+          '</div>' +
+          '<div class="prod-qtd">' + it.qtd + '</div>' +
+          '<div class="card-actions">' +
+            '<button class="icon-btn" type="button" onclick="abrirModal(\'producao\', ' + it.id + ')">✎</button>' +
+            '<button class="icon-btn" type="button" onclick="excluirItem(\'producao\', ' + it.id + ')">✕</button>' +
+          '</div>' +
+        '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function renderEstoque(tipo) {
+      var lista = state[tipo] || [];
+      var container = document.getElementById(tipo + 'List');
+      var pillClass = (tipo === 'sobrando') ? 'stock-pill-green' : 'stock-pill-red';
+
+      if (lista.length === 0) {
+        container.innerHTML = '<div class="empty-state">Nenhum registro.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < lista.length; i++) {
+        var item = lista[i];
+        html += '<div class="stock-card">' +
+          '<div style="display:flex;align-items:center;gap:10px;">' +
+            '<span class="stock-medida">' + escapeHtml(item.medida) + '</span>' +
+            '<span class="' + pillClass + '">' + item.qtd + '</span>' +
+          '</div>' +
+          '<div class="card-actions">' +
+            '<button class="icon-btn" type="button" onclick="abrirModal(\'' + tipo + '\', ' + item.id + ')">✎</button>' +
+            '<button class="icon-btn" type="button" onclick="excluirItem(\'' + tipo + '\', ' + item.id + ')">✕</button>' +
+          '</div>' +
+        '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function renderAlertas() {
+      var diaObj = DIAS[0];
+      for (var d = 0; d < DIAS.length; d++) {
+        if (DIAS[d].id === state.diaAtivo) diaObj = DIAS[d];
+      }
+      var alertas = obterAlertasFaltandoForaDaGrade();
+      document.getElementById('alertDesc').textContent = 'Medidas faltando que não estão na grade de produção de ' + diaObj.nome + ':';
+
+      var container = document.getElementById('alertasList');
+      if (alertas.length === 0) {
+        container.innerHTML = '<div class="empty-state">Nenhum alerta para ' + diaObj.nome + '.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < alertas.length; i++) {
+        html += '<div class="stock-card">' +
+          '<span class="stock-medida">' + escapeHtml(alertas[i].medida) + '</span>' +
+          '<span class="alert-number-red">' + alertas[i].qtd + '</span>' +
+        '</div>';
+      }
+      container.innerHTML = html;
+    }
+
+    function renderPainel() {
+      var listaHoje = state.producao[state.diaAtivo] || [];
+      var hojeTotal = 0;
+      var hojeRaspados = 0;
+      for (var i = 0; i < listaHoje.length; i++) {
+        var qh = Number(listaHoje[i].qtd) || 0;
+        hojeTotal += qh;
+        if (listaHoje[i].raspado) hojeRaspados += qh;
+      }
+
+      var semanaTotal = 0;
+      var semanaRaspados = 0;
+      for (var d = 0; d < DIAS.length; d++) {
+        var l = state.producao[DIAS[d].id] || [];
+        for (var k = 0; k < l.length; k++) {
+          var qs = Number(l[k].qtd) || 0;
+          semanaTotal += qs;
+          if (l[k].raspado) semanaRaspados += qs;
+        }
+      }
+
+      document.getElementById('painelHoje').textContent = hojeRaspados;
+      document.getElementById('painelHojeSub').textContent = 'de ' + hojeTotal + ' pneus';
+      document.getElementById('painelSemana').textContent = semanaRaspados;
+      document.getElementById('painelSemanaSub').textContent = 'de ' + semanaTotal + ' pneus';
+      document.getElementById('painelMes').textContent = state.historicoAcumulado.mesBase + semanaRaspados;
+      document.getElementById('painelAno').textContent = state.historicoAcumulado.anoBase + semanaRaspados;
+    }
+
+    function atualizarBadges() {
+      var totSob = 0;
+      for (var i = 0; i < state.sobrando.length; i++) totSob += (Number(state.sobrando[i].qtd) || 0);
+
+      var totFal = 0;
+      for (var j = 0; j < state.faltando.length; j++) totFal += (Number(state.faltando[j].qtd) || 0);
+
+      document.getElementById('badgeSobrando').textContent = totSob;
+      document.getElementById('badgeFaltando').textContent = totFal;
+
+      var alertas = obterAlertasFaltandoForaDaGrade();
+      document.getElementById('badgeAlertas').style.display = alertas.length > 0 ? 'inline-flex' : 'none';
+    }
+
+    function renderTudo() {
+      renderDias();
+      renderProducao();
+      renderEstoque('sobrando');
+      renderEstoque('faltando');
+      renderAlertas();
+      renderPainel();
+      atualizarBadges();
+    }
+
+    function alternarRaspado(id) {
+      var lista = state.producao[state.diaAtivo] || [];
+      for (var i = 0; i < lista.length; i++) {
+        if (lista[i].id === id) {
+          lista[i].raspado = !lista[i].raspado;
+          break;
+        }
+      }
+      salvarDados();
+      renderTudo();
+    }
+
+    function abrirModal(tipo, id) {
+      modalTipo = tipo;
+      editandoId = (typeof id === 'number') ? id : null;
+
+      var medidaInput = document.getElementById('inputMedida');
+      var qtdInput = document.getElementById('inputQtd');
+      var paradaInput = document.getElementById('inputMaquinaParada');
+      document.getElementById('groupMaquinaParada').style.display = (tipo === 'producao') ? 'block' : 'none';
+
+      var item = null;
+      if (editandoId !== null) {
+        var lista = (tipo === 'producao') ? state.producao[state.diaAtivo] : state[tipo];
+        for (var i = 0; i < lista.length; i++) {
+          if (lista[i].id === editandoId) {
+            item = lista[i];
+            break;
+          }
+        }
+      }
+
+      if (item) {
+        document.getElementById('modalTitle').textContent = 'Editar Item';
+        medidaInput.value = item.medida;
+        qtdInput.value = item.qtd;
+        paradaInput.checked = !!item.maquinaParada;
+      } else {
+        document.getElementById('modalTitle').textContent = 'Adicionar Item';
+        medidaInput.value = '';
+        qtdInput.value = '';
+        paradaInput.checked = false;
+      }
+
+      atualizarAvisoEstoqueModal();
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function atualizarAvisoEstoqueModal() {
+      var alertEl = document.getElementById('liveStockAlert');
+      if (modalTipo !== 'producao') {
+        alertEl.className = 'live-stock-alert';
+        alertEl.textContent = '';
+        return;
+      }
+      var est = obterEstoquePorMedida(document.getElementById('inputMedida').value);
+      if (est.sobrando > 0) {
+        alertEl.className = 'live-stock-alert sobrando';
+        alertEl.textContent = 'Atenção: já existem ' + est.sobrando + ' pneus dessa medida sobrando!';
+      } else if (est.faltando > 0) {
+        alertEl.className = 'live-stock-alert faltando';
+        alertEl.textContent = 'Atenção: estão faltando ' + est.faltando + ' pneus dessa medida!';
+      } else {
+        alertEl.className = 'live-stock-alert';
+        alertEl.textContent = '';
+      }
+    }
+
+    function salvarItem() {
+      var medida = document.getElementById('inputMedida').value.trim();
+      var qtd = parseInt(document.getElementById('inputQtd').value, 10);
+      var parada = document.getElementById('inputMaquinaParada').checked;
+
+      if (!medida || isNaN(qtd) || qtd <= 0) {
+        alert('Preencha a medida e uma quantidade válida.');
+        return;
+      }
+
+      var lista = (modalTipo === 'producao') ? state.producao[state.diaAtivo] : state[modalTipo];
+
+      if (editandoId !== null) {
+        for (var i = 0; i < lista.length; i++) {
+          if (lista[i].id === editandoId) {
+            lista[i].medida = medida;
+            lista[i].qtd = qtd;
+            if (modalTipo === 'producao') lista[i].maquinaParada = parada;
+            break;
+          }
+        }
+      } else {
+        var novo = { id: Date.now() + Math.floor(Math.random() * 1000), medida: medida, qtd: qtd };
+        if (modalTipo === 'producao') {
+          novo.raspado = false;
+          novo.maquinaParada = parada;
+        }
+        lista.push(novo);
+      }
+
+      salvarDados();
+      fecharModal();
+      renderTudo();
+    }
+
+    function excluirItem(tipo, id) {
+      if (tipo === 'producao') {
+        state.producao[state.diaAtivo] = (state.producao[state.diaAtivo] || []).filter(function(i) { return i.id !== id; });
+      } else {
+        state[tipo] = (state[tipo] || []).filter(function(i) { return i.id !== id; });
+      }
+      salvarDados();
+      renderTudo();
+    }
+
+    function fecharSemana() {
+      var semanaRaspados = 0;
+      for (var d = 0; d < DIAS.length; d++) {
+        var l = state.producao[DIAS[d].id] || [];
+        for (var i = 0; i < l.length; i++) {
+          if (l[i].raspado) semanaRaspados += (Number(l[i].qtd) || 0);
+        }
+      }
+      if (!confirm('Deseja somar os ' + semanaRaspados + ' pneus raspados desta semana ao histórico e limpar a semana?')) return;
+      state.historicoAcumulado.mesBase += semanaRaspados;
+      state.historicoAcumulado.anoBase += semanaRaspados;
+      for (var j = 0; j < DIAS.length; j++) state.producao[DIAS[j].id] = [];
+      salvarDados();
+      renderTudo();
+    }
+
+    function zerarTudo() {
+      if (!confirm('Tem certeza que deseja apagar todos os dados salvos?')) return;
+      state = JSON.parse(JSON.stringify(dadosIniciais));
+      salvarDados();
+      renderTudo();
+    }
+
+    function fecharModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function fecharModalSeFora(e) {
+      if (e && e.target && e.target.id === 'modalBackdrop') fecharModal();
+    }
+
+    renderTudo();
+  </script>
+</body>
+</html>
