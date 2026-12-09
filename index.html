@@ -43,10 +43,8 @@
       color: var(--text-primary);
       min-height: 100vh;
       padding-bottom: 84px;
-      user-select: none;
     }
 
-    /* Header */
     .header {
       background: linear-gradient(180deg, #1b1830 0%, #141222 100%);
       padding: 16px 16px 14px;
@@ -93,7 +91,6 @@
       font-weight: 500;
     }
 
-    /* Seletor de Dias */
     .days-bar {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
@@ -120,7 +117,6 @@
       box-shadow: 0 4px 14px rgba(91, 82, 246, 0.35);
     }
 
-    /* Container Principal */
     .container {
       padding: 16px;
       max-width: 600px;
@@ -135,7 +131,6 @@
       display: block;
     }
 
-    /* Título da Seção e Botão Adicionar */
     .section-header {
       display: flex;
       align-items: center;
@@ -167,7 +162,6 @@
       transform: scale(0.97);
     }
 
-    /* Grid de Resumo 2x2 */
     .summary-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -199,7 +193,6 @@
     .val-red { color: var(--red); }
     .val-white { color: var(--text-primary); }
 
-    /* Cards da Lista de Produção */
     .prod-list {
       display: flex;
       flex-direction: column;
@@ -331,7 +324,6 @@
       transform: scale(0.95);
     }
 
-    /* Cards de Sobrando / Faltando / Alertas */
     .stock-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -380,7 +372,6 @@
       line-height: 1.4;
     }
 
-    /* Painel */
     .panel-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -443,7 +434,6 @@
       color: var(--red);
     }
 
-    /* Empty State */
     .empty-state {
       text-align: center;
       padding: 36px 20px;
@@ -454,7 +444,6 @@
       border-radius: 14px;
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -526,7 +515,6 @@
       box-shadow: 0 0 8px rgba(239, 68, 68, 0.6);
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -658,7 +646,6 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header class="header">
     <div class="header-top">
       <div class="app-icon">
@@ -680,14 +667,12 @@
     <div class="days-bar" id="daysBar"></div>
   </header>
 
-  <!-- Main -->
   <main class="container">
 
-    <!-- ABA 1: PRODUÇÃO -->
     <section id="view-producao" class="view active">
       <div class="section-header">
         <h2 class="section-title" id="prodDayTitle">Produção na Segunda</h2>
-        <button class="btn-add" onclick="abrirModal('producao')">+ Adicionar</button>
+        <button class="btn-add" type="button" onclick="abrirModal('producao')">+ Adicionar</button>
       </div>
 
       <div class="summary-grid">
@@ -712,25 +697,22 @@
       <div class="prod-list" id="prodList"></div>
     </section>
 
-    <!-- ABA 2: SOBRANDO -->
     <section id="view-sobrando" class="view">
       <div class="section-header">
         <h2 class="section-title">Pneus Sobrando</h2>
-        <button class="btn-add" onclick="abrirModal('sobrando')">+ Adicionar</button>
+        <button class="btn-add" type="button" onclick="abrirModal('sobrando')">+ Adicionar</button>
       </div>
       <div class="prod-list" id="sobrandoList"></div>
     </section>
 
-    <!-- ABA 3: FALTANDO -->
     <section id="view-faltando" class="view">
       <div class="section-header">
         <h2 class="section-title">Pneus Faltando</h2>
-        <button class="btn-add" onclick="abrirModal('faltando')">+ Adicionar</button>
+        <button class="btn-add" type="button" onclick="abrirModal('faltando')">+ Adicionar</button>
       </div>
       <div class="prod-list" id="faltandoList"></div>
     </section>
 
-    <!-- ABA 4: ALERTAS -->
     <section id="view-alertas" class="view">
       <div class="section-header">
         <h2 class="section-title">Alertas</h2>
@@ -739,7 +721,6 @@
       <div class="prod-list" id="alertasList"></div>
     </section>
 
-    <!-- ABA 5: PAINEL -->
     <section id="view-painel" class="view">
       <div class="section-header">
         <h2 class="section-title">Painel de Produção</h2>
@@ -770,35 +751,39 @@
 
       <div class="panel-card">
         <div class="panel-period">Ações da Semana e Histórico</div>
-        <button class="btn-outline" onclick="fecharSemana()">Fechar Semana (Arquivar no Mês/Ano e Limpar Dias)</button>
-        <button class="btn-outline btn-danger" onclick="zerarTudo()">Zerar Todos os Dados</button>
+        <button class="btn-outline" type="button" onclick="fecharSemana()">Fechar Semana (Arquivar no Mês/Ano e Limpar Dias)</button>
+        <button class="btn-outline btn-danger" type="button" onclick="zerarTudo()">Zerar Todos os Dados</button>
       </div>
     </section>
 
   </main>
 
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="producao" onclick="trocarAba('producao')">
+    <button class="nav-item active" type="button" data-tab="producao" onclick="trocarAba('producao')">
       Produção
     </button>
-    <button class="nav-item" data-tab="sobrando" onclick="trocarAba('sobrando')">
+    <button class="nav-item" type="button" data-tab="sobrando" onclick="trocarAba('sobrando')">
       Sobrando <span class="nav-badge green" id="badgeSobrando">0</span>
     </button>
-    <button class="nav-item" data-tab="faltando" onclick="trocarAba('faltando')">
+    <button class="nav-item" type="button" data-tab="faltando" onclick="trocarAba('faltando')">
       Faltando <span class="nav-badge red" id="badgeFaltando">0</span>
     </button>
-    <button class="nav-item" data-tab="alertas" onclick="trocarAba('alertas')">
+    <button class="nav-item" type="button" data-tab="alertas" onclick="trocarAba('alertas')">
       Alertas <span class="alert-exclamation" id="badgeAlertas" style="display: none;">!</span>
     </button>
-    <button class="nav-item" data-tab="painel" onclick="trocarAba('painel')">
+    <button class="nav-item" type="button" data-tab="painel" onclick="trocarAba('painel')">
       Painel
     </button>
   </nav>
 
-  <!-- Modal -->
   <div class="modal-backdrop" id="modalBackdrop" onclick="fecharModalSeFora(event)">
-    <div class="modal-box">
+    <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-title" id="modalTitle">Adicionar Item</div>
       <div class="form-group">
-        <label for="inputMedida">Medid
+        <label for="inputMedida">Medida / Código</label>
+        <input type="text" id="inputMedida" placeholder="Ex: P1, DR, MP1, 295/80..." oninput="atualizarAvisoEstoqueModal()" />
+        <div class="live-stock-alert" id="liveStockAlert"></div>
+      </div>
+      <div class="form-group">
+        <label for="inputQtd" id="labelQtd">Quantidade</label>
+        <input type="number" id="inputQtd" min="1" placeholder="Ex: 4"
