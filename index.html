@@ -10,15 +10,12 @@
       font-family: Arial, sans-serif;
       background: #0d0c14;
       color: #f8fafc;
-      padding-bottom: 76px;
+      padding-bottom: 80px;
     }
     .header {
       background: #171528;
       padding: 14px;
       border-bottom: 1px solid #292642;
-      position: sticky;
-      top: 0;
-      z-index: 10;
     }
     .header h1 { font-size: 18px; margin-bottom: 10px; }
     .days-bar {
@@ -31,7 +28,7 @@
       color: #cbd5e1;
       border: 1px solid #322e52;
       border-radius: 8px;
-      padding: 8px 2px;
+      padding: 9px 2px;
       font-size: 12px;
       font-weight: bold;
       cursor: pointer;
@@ -56,7 +53,7 @@
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 8px 12px;
+      padding: 9px 12px;
       font-size: 13px;
       font-weight: bold;
       cursor: pointer;
@@ -108,14 +105,14 @@
       flex-shrink: 0;
     }
     .check-square {
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 6px;
       border: 2px solid #64748b;
       background: transparent;
       color: #052e16;
       font-weight: bold;
-      font-size: 14px;
+      font-size: 15px;
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -142,7 +139,7 @@
       color: #e2e8f0;
       border: 1px solid #33304f;
       border-radius: 7px;
-      padding: 6px 9px;
+      padding: 7px 10px;
       font-size: 12px;
       cursor: pointer;
     }
@@ -162,7 +159,7 @@
     .full-btn {
       width: 100%;
       margin-top: 8px;
-      padding: 10px;
+      padding: 11px;
       border-radius: 8px;
       border: 1px solid #33304f;
       background: #201e33;
@@ -193,7 +190,7 @@
       color: #94a3b8;
       font-size: 12px;
       font-weight: bold;
-      padding: 6px;
+      padding: 7px 6px;
       cursor: pointer;
     }
     .nav-btn.active { color: #fff; }
@@ -251,7 +248,7 @@
     <div id="view-producao" class="view active">
       <div class="top-row">
         <h2 id="prodTitle">Produção na Segunda</h2>
-        <button class="btn" onclick="abrirModalProd(1)">+ Medida</button>
+        <button type="button" class="btn" id="btnAbrirProd">+ Medida</button>
       </div>
       <div class="stats">
         <div class="stat-box"><div class="stat-label">Falta raspar</div><div class="stat-val c-amber" id="stFaltaRaspar">0</div></div>
@@ -265,7 +262,7 @@
     <div id="view-sobrando" class="view">
       <div class="top-row">
         <h2>Sobrando</h2>
-        <button class="btn" onclick="abrirModalEstoque('sobrando')">+ Adicionar</button>
+        <button type="button" class="btn" id="btnAbrirSobrando">+ Adicionar</button>
       </div>
       <div class="list" id="sobrandoList"></div>
     </div>
@@ -273,7 +270,7 @@
     <div id="view-faltando" class="view">
       <div class="top-row">
         <h2>Faltando</h2>
-        <button class="btn" onclick="abrirModalEstoque('faltando')">+ Adicionar</button>
+        <button type="button" class="btn" id="btnAbrirFaltando">+ Adicionar</button>
       </div>
       <div class="list" id="faltandoList"></div>
     </div>
@@ -293,18 +290,18 @@
         <div class="panel-card"><div class="stat-label">Ano</div><div class="panel-big" id="pAno">0</div></div>
       </div>
       <div class="panel-card">
-        <button class="full-btn" onclick="fecharSemana()">Fechar Semana (Somar no Mês/Ano e Limpar)</button>
-        <button class="full-btn red" onclick="zerarTudo()">Zerar Tudo</button>
+        <button type="button" class="full-btn" id="btnFecharSemana">Fechar Semana (Somar no Mês/Ano e Limpar)</button>
+        <button type="button" class="full-btn red" id="btnZerarTudo">Zerar Tudo</button>
       </div>
     </div>
   </div>
 
   <div class="bottom-nav">
-    <button class="nav-btn active" id="nav-producao" onclick="irAba('producao')">Produção</button>
-    <button class="nav-btn" id="nav-sobrando" onclick="irAba('sobrando')">Sobrando <span id="bSobrando" style="color:#22c55e;">0</span></button>
-    <button class="nav-btn" id="nav-faltando" onclick="irAba('faltando')">Faltando <span id="bFaltando" style="color:#ef4444;">0</span></button>
-    <button class="nav-btn" id="nav-alertas" onclick="irAba('alertas')">Alertas <span class="excl-dot" id="bAlerta">!</span></button>
-    <button class="nav-btn" id="nav-painel" onclick="irAba('painel')">Painel</button>
+    <button type="button" class="nav-btn active" id="nav-producao">Produção</button>
+    <button type="button" class="nav-btn" id="nav-sobrando">Sobrando <span id="bSobrando" style="color:#22c55e;">0</span></button>
+    <button type="button" class="nav-btn" id="nav-faltando">Faltando <span id="bFaltando" style="color:#ef4444;">0</span></button>
+    <button type="button" class="nav-btn" id="nav-alertas">Alertas <span class="excl-dot" id="bAlerta">!</span></button>
+    <button type="button" class="nav-btn" id="nav-painel">Painel</button>
   </div>
 
   <div class="modal-bg" id="modalBg">
@@ -329,8 +326,8 @@
         <label><input type="checkbox" id="mParada" /> Máquina parada</label>
       </div>
       <div class="modal-actions">
-        <button class="small-btn" onclick="fecharModal()">Cancelar</button>
-        <button class="btn" onclick="salvarModal()">Salvar</button>
+        <button type="button" class="small-btn" id="btnCancelarModal">Cancelar</button>
+        <button type="button" class="btn" id="btnSalvarModal">Salvar</button>
       </div>
     </div>
   </div>
@@ -376,32 +373,35 @@
       var raw = localStorage.getItem(KEY);
       if (raw) {
         var obj = JSON.parse(raw);
-        if (obj.diaAtivo) state.diaAtivo = obj.diaAtivo;
-        if (Array.isArray(obj.sobrando)) state.sobrando = obj.sobrando;
-        if (Array.isArray(obj.faltando)) state.faltando = obj.faltando;
-        if (obj.historicoAcumulado) {
-          state.historicoAcumulado.mesBase = Number(obj.historicoAcumulado.mesBase) || 0;
-          state.historicoAcumulado.anoBase = Number(obj.historicoAcumulado.anoBase) || 0;
-        }
-        if (obj.producao) {
-          for (var i = 0; i < DIAS.length; i++) {
-            var d = DIAS[i].id;
-            if (Array.isArray(obj.producao[d])) {
-              var g = gradeVazia();
-              for (var k = 0; k < obj.producao[d].length; k++) {
-                var item = obj.producao[d][k];
-                var num = Number(item.numero) || Number(item.id) || (k + 1);
-                if (num >= 1 && num <= 8) {
-                  g[num - 1] = {
-                    id: num,
-                    numero: num,
-                    medida: String(item.medida || ''),
-                    raspado: !!item.raspado,
-                    maquinaParada: !!item.maquinaParada
-                  };
+        if (obj && typeof obj === 'object') {
+          if (obj.diaAtivo) state.diaAtivo = obj.diaAtivo;
+          if (Array.isArray(obj.sobrando)) state.sobrando = obj.sobrando;
+          if (Array.isArray(obj.faltando)) state.faltando = obj.faltando;
+          if (obj.historicoAcumulado) {
+            state.historicoAcumulado.mesBase = Number(obj.historicoAcumulado.mesBase) || 0;
+            state.historicoAcumulado.anoBase = Number(obj.historicoAcumulado.anoBase) || 0;
+          }
+          if (obj.producao) {
+            for (var i = 0; i < DIAS.length; i++) {
+              var d = DIAS[i].id;
+              if (Array.isArray(obj.producao[d])) {
+                var g = gradeVazia();
+                for (var k = 0; k < obj.producao[d].length; k++) {
+                  var item = obj.producao[d][k];
+                  if (!item) continue;
+                  var num = Number(item.numero) || Number(item.id) || (k + 1);
+                  if (num >= 1 && num <= 8) {
+                    g[num - 1] = {
+                      id: num,
+                      numero: num,
+                      medida: String(item.medida || ''),
+                      raspado: !!item.raspado,
+                      maquinaParada: !!item.maquinaParada
+                    };
+                  }
                 }
+                state.producao[d] = g;
               }
-              state.producao[d] = g;
             }
           }
         }
@@ -467,26 +467,16 @@
 
     function toggleRaspo(num) {
       var lista = state.producao[state.diaAtivo];
-      for (var i = 0; i < lista.length; i++) {
-        if (lista[i].numero === num) {
-          lista[i].raspado = !lista[i].raspado;
-          break;
-        }
-      }
+      lista[num - 1].raspado = !lista[num - 1].raspado;
       salvar();
       render();
     }
 
     function limparLinha(num) {
       var lista = state.producao[state.diaAtivo];
-      for (var i = 0; i < lista.length; i++) {
-        if (lista[i].numero === num) {
-          lista[i].medida = '';
-          lista[i].raspado = false;
-          lista[i].maquinaParada = false;
-          break;
-        }
-      }
+      lista[num - 1].medida = '';
+      lista[num - 1].raspado = false;
+      lista[num - 1].maquinaParada = false;
       salvar();
       render();
     }
@@ -499,8 +489,7 @@
       document.getElementById('mCampoParada').style.display = 'block';
       document.getElementById('mNum').value = String(num);
 
-      var lista = state.producao[state.diaAtivo];
-      var atual = lista[num - 1] || { medida: '', maquinaParada: false };
+      var atual = state.producao[state.diaAtivo][num - 1] || { medida: '', maquinaParada: false };
       document.getElementById('mMedida').value = atual.medida || '';
       document.getElementById('mParada').checked = !!atual.maquinaParada;
       document.getElementById('modalBg').className = 'modal-bg open';
@@ -539,9 +528,8 @@
       if (modoModal === 'prod') {
         var num = parseInt(document.getElementById('mNum').value, 10);
         var par = document.getElementById('mParada').checked;
-        var lista = state.producao[state.diaAtivo];
-        lista[num - 1].medida = med;
-        lista[num - 1].maquinaParada = par;
+        state.producao[state.diaAtivo][num - 1].medida = med;
+        state.producao[state.diaAtivo][num - 1].maquinaParada = par;
         salvar();
         fecharModal();
         render();
@@ -599,14 +587,13 @@
     }
 
     function render() {
-      var dHtml = '';
       var nomeDia = 'Segunda';
       for (var i = 0; i < DIAS.length; i++) {
         var d = DIAS[i];
         if (d.id === state.diaAtivo) nomeDia = d.n;
-        dHtml += '<button class="day-btn ' + (d.id === state.diaAtivo ? 'active' : '') + '" onclick="mudarDia(\'' + d.id + '\')">' + d.c + '</button>';
+        var dBtn = document.getElementById('day-' + d.id);
+        if (dBtn) dBtn.className = 'day-btn ' + (d.id === state.diaAtivo ? 'active' : '');
       }
-      document.getElementById('daysBar').innerHTML = dHtml;
       document.getElementById('prodTitle').textContent = 'Produção na ' + nomeDia;
 
       var lista = state.producao[state.diaAtivo];
@@ -624,4 +611,10 @@
         var est = qtdEstoque(it.medida);
         falD += est.fal;
 
-  
+        var cls = 'item-card';
+        if (it.raspado) cls += ' done';
+        else if (it.maquinaParada) cls += ' parada';
+
+        var tags = '';
+        if (est.sob > 0) tags += '<span class="tag tag-green">' + est.sob + '</span>';
+        if (est.fal > 0) tags += '
